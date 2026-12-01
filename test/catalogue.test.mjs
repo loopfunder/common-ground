@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { directory } from '../tools/registry/directory.mjs';
 import { readFileSync } from 'node:fs';
 const read = (path) => readFileSync(path, 'utf8');
 test('published static directory credits placed plots and provides paths to every district and open lot', () => {
   const page = read('src/directory.html'),
     index = JSON.parse(read('src/districts.json'));
   assert.match(page, /plots\/p001\.json/);
-  assert.match(page, /Loopfunder/);
+  const example = directory(
+    { lots: [{ id: 'p001', kind: 'meadow' }], plots: [{ id: 'p001', author: '~river' }] },
+    [],
+  );
+  assert.match(example, /p001<\/a> · meadow · ~river<\/li>/);
   assert.match(page, /p140/);
   for (const d of index) assert.ok(page.includes('https://loopfunder.com/help-build/' + d.slug));
 });

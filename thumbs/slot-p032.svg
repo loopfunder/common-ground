@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img"><title>Waterside brief for p032, grid 6, 2, starter</title>
+<defs>
+<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8V0h8" fill="none" stroke="#b9c6b3" stroke-width=".65"/></pattern>
+<pattern id="map" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3V0h3" fill="none" stroke="#879a8a" stroke-width=".55"/></pattern></defs>
+<rect width="160" height="160" fill="#f2efdf"/>
+<g transform="translate(9 19) scale(1.43)" stroke="#53675a" stroke-linejoin="round">
+<rect width="64" height="64" fill="#e4ead9" stroke-dasharray="3 2"/>
+<rect width="64" height="64" fill="url(#grid)" stroke="none"/><g transform="rotate(180 32 32)"><path d="M1 1h62v18q-11 6-24 1t-38 2z" fill="#93c4c1"/>
+<path d="M6 9q4-2 8 0t8 0m21 2q4-2 8 0t8 0" fill="none" stroke="#598d92"/>
+<path d="M25 10h7v29h-7zM22 9h13v4H22z" fill="#d3b187"/>
+<path d="M16 35h23v17H16z" fill="#e1ccaa"/><path d="M13 36l15-9 14 9z" fill="#a4adb1"/></g></g>
+<g transform="translate(111 54)"><rect width="36" height="36" fill="#d7dfd0"/>
+<rect width="36" height="36" fill="url(#map)" stroke="#879a8a"/><rect x="15" y="15" width="6" height="6" fill="#a18c72"/>
+<circle cx="19.5" cy="7.5" r="3.4" fill="#ad5135" stroke="#fff" stroke-width="1.2"/></g>
+<g font-family="system-ui,sans-serif" fill="#324939">
+<text x="129" y="45" text-anchor="middle" font-size="11">Map</text>
+<text x="129" y="105" text-anchor="middle" font-size="11">6, 2</text>
+<text x="10" y="135" font-size="18" font-weight="650">Waterside</text>
+<text x="11" y="151" font-size="12">Starter</text></g>
+</svg>

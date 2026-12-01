@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img"><title>Lantern brief for p130, grid 1, 0, starter</title>
+<defs>
+<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8V0h8" fill="none" stroke="#b9c6b3" stroke-width=".65"/></pattern>
+<pattern id="map" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3V0h3" fill="none" stroke="#879a8a" stroke-width=".55"/></pattern></defs>
+<rect width="160" height="160" fill="#f2efdf"/>
+<g transform="translate(9 19) scale(1.43)" stroke="#53675a" stroke-linejoin="round">
+<rect width="64" height="64" fill="#e4ead9" stroke-dasharray="3 2"/>
+<rect width="64" height="64" fill="url(#grid)" stroke="none"/><path d="M5 34h54" stroke="#e5d0a0" stroke-width="9"/>
+<g fill="#b39480"><path d="M8 12h17v11H8zM35 12h17v11H35zM22 44h18v10H22z"/></g>
+<path d="M6 16l4-8h13l4 8zM33 16l4-8h13l4 8zM20 47l4-8h14l4 8z" fill="#efd6a4"/>
+<path d="M8 29q20 14 47 0" fill="none"/>
+<g fill="#f2c36b"><circle cx="12" cy="31" r="3"/><circle cx="31" cy="36" r="3"/><circle cx="51" cy="31" r="3"/></g></g>
+<g transform="translate(111 54)"><rect width="36" height="36" fill="#d7dfd0"/>
+<rect width="36" height="36" fill="url(#map)" stroke="#879a8a"/><rect x="15" y="15" width="6" height="6" fill="#a18c72"/>
+<circle cx="4.5" cy="1.5" r="3.4" fill="#ad5135" stroke="#fff" stroke-width="1.2"/></g>
+<g font-family="system-ui,sans-serif" fill="#324939">
+<text x="129" y="45" text-anchor="middle" font-size="11">Map</text>
+<text x="129" y="105" text-anchor="middle" font-size="11">1, 0</text>
+<text x="10" y="135" font-size="18" font-weight="650">Lantern</text>
+<text x="11" y="151" font-size="12">Starter</text></g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img"><title>Meadow brief for p046, grid 7, 9, starter</title>
+<defs>
+<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8V0h8" fill="none" stroke="#b9c6b3" stroke-width=".65"/></pattern>
+<pattern id="map" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3V0h3" fill="none" stroke="#879a8a" stroke-width=".55"/></pattern></defs>
+<rect width="160" height="160" fill="#f2efdf"/>
+<g transform="translate(9 19) scale(1.43)" stroke="#53675a" stroke-linejoin="round">
+<rect width="64" height="64" fill="#e4ead9" stroke-dasharray="3 2"/>
+<rect width="64" height="64" fill="url(#grid)" stroke="none"/><path d="M3 51Q16 37 28 43T60 38" fill="none" stroke="#e4d0a0" stroke-width="8"/>
+<path d="M13 13h22v17H13z" fill="#ead4aa"/><path d="M10 16l14-9 14 9z" fill="#b87855"/>
+<path d="M22 30v-9h6v9M41 11h12m-12 5h12m-12 5h12" fill="none"/>
+<g fill="#93ae7e"><circle cx="13" cy="39" r="4"/><circle cx="49" cy="31" r="5"/><circle cx="45" cy="51" r="4"/></g></g>
+<g transform="translate(111 54)"><rect width="36" height="36" fill="#d7dfd0"/>
+<rect width="36" height="36" fill="url(#map)" stroke="#879a8a"/><rect x="15" y="15" width="6" height="6" fill="#a18c72"/>
+<circle cx="22.5" cy="28.5" r="3.4" fill="#ad5135" stroke="#fff" stroke-width="1.2"/></g>
+<g font-family="system-ui,sans-serif" fill="#324939">
+<text x="129" y="45" text-anchor="middle" font-size="11">Map</text>
+<text x="129" y="105" text-anchor="middle" font-size="11">7, 9</text>
+<text x="10" y="135" font-size="18" font-weight="650">Meadow</text>
+<text x="11" y="151" font-size="12">Starter</text></g>
+</svg>

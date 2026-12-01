@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img"><title>Tall brief for p133, grid 11, 10, starter</title>
+<defs>
+<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8V0h8" fill="none" stroke="#b9c6b3" stroke-width=".65"/></pattern>
+<pattern id="map" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3V0h3" fill="none" stroke="#879a8a" stroke-width=".55"/></pattern></defs>
+<rect width="160" height="160" fill="#f2efdf"/>
+<g transform="translate(9 19) scale(1.43)" stroke="#53675a" stroke-linejoin="round">
+<rect width="64" height="64" fill="#e4ead9" stroke-dasharray="3 2"/>
+<rect width="64" height="64" fill="url(#grid)" stroke="none"/><path d="M10 21l22-12 22 12v24L32 57 10 45z" fill="#d6cbb4"/>
+<path d="M15 23l17-9 17 9v18l-17 10-17-10z" fill="#c4c6ba"/>
+<path d="M21 24l11-6 11 6v14l-11 6-11-6z" fill="#9baeb0"/>
+<path d="M26 24l6-4 6 4v9l-6 4-6-4z" fill="#e4d7b7"/>
+<path d="M32 29V8m0 0 8 3-8 3M26 46l6 3 6-3m-12 6 6 3 6-3" fill="none"/></g>
+<g transform="translate(111 54)"><rect width="36" height="36" fill="#d7dfd0"/>
+<rect width="36" height="36" fill="url(#map)" stroke="#879a8a"/><rect x="15" y="15" width="6" height="6" fill="#a18c72"/>
+<circle cx="34.5" cy="31.5" r="3.4" fill="#ad5135" stroke="#fff" stroke-width="1.2"/></g>
+<g font-family="system-ui,sans-serif" fill="#324939">
+<text x="129" y="45" text-anchor="middle" font-size="11">Map</text>
+<text x="129" y="105" text-anchor="middle" font-size="11">11, 10</text>
+<text x="10" y="135" font-size="18" font-weight="650">Tall</text>
+<text x="11" y="151" font-size="12">Starter</text></g>
+</svg>

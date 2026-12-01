@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img"><title>Grove brief for p034, grid 9, 5, starter</title>
+<defs>
+<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8V0h8" fill="none" stroke="#b9c6b3" stroke-width=".65"/></pattern>
+<pattern id="map" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3V0h3" fill="none" stroke="#879a8a" stroke-width=".55"/></pattern></defs>
+<rect width="160" height="160" fill="#f2efdf"/>
+<g transform="translate(9 19) scale(1.43)" stroke="#53675a" stroke-linejoin="round">
+<rect width="64" height="64" fill="#e4ead9" stroke-dasharray="3 2"/>
+<rect width="64" height="64" fill="url(#grid)" stroke="none"/><path d="M31 59Q15 44 28 33T30 5" fill="none" stroke="#dfcda4" stroke-width="6"/>
+<ellipse cx="32" cy="34" rx="11" ry="8" fill="#dfddb0" stroke-dasharray="2 2"/>
+<circle cx="12" cy="17" r="7" fill="#9db98b"/><path d="M9 17h6m-3-3v6" stroke="#557659"/><circle cx="26" cy="12" r="6" fill="#9db98b"/><path d="M23 12h6m-3-3v6" stroke="#557659"/><circle cx="45" cy="15" r="8" fill="#9db98b"/><path d="M42 15h6m-3-3v6" stroke="#557659"/><circle cx="50" cy="31" r="6" fill="#9db98b"/><path d="M47 31h6m-3-3v6" stroke="#557659"/><circle cx="42" cy="47" r="8" fill="#9db98b"/><path d="M39 47h6m-3-3v6" stroke="#557659"/><circle cx="15" cy="44" r="7" fill="#9db98b"/><path d="M12 44h6m-3-3v6" stroke="#557659"/><circle cx="11" cy="31" r="5" fill="#9db98b"/><path d="M8 31h6m-3-3v6" stroke="#557659"/></g>
+<g transform="translate(111 54)"><rect width="36" height="36" fill="#d7dfd0"/>
+<rect width="36" height="36" fill="url(#map)" stroke="#879a8a"/><rect x="15" y="15" width="6" height="6" fill="#a18c72"/>
+<circle cx="28.5" cy="16.5" r="3.4" fill="#ad5135" stroke="#fff" stroke-width="1.2"/></g>
+<g font-family="system-ui,sans-serif" fill="#324939">
+<text x="129" y="45" text-anchor="middle" font-size="11">Map</text>
+<text x="129" y="105" text-anchor="middle" font-size="11">9, 5</text>
+<text x="10" y="135" font-size="18" font-weight="650">Grove</text>
+<text x="11" y="151" font-size="12">Starter</text></g>
+</svg>

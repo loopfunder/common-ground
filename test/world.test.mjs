@@ -28,6 +28,16 @@ test('the plaza, seeds, all open lots and their desk limits agree', async () => 
   assert.equal(positions.size, 140);
   assert.equal(kinds.size, 5);
 });
+test('revised ticket briefs defer submission to the route chosen in join.txt', async () => {
+  const { buildAllItems } = await import('../tools/desk-check/make-items.mjs');
+  const revised = buildAllItems().filter(({ item_id }) => item_id >= 'p020');
+  assert.ok(revised.some(({ item_id }) => item_id === 'p020'));
+  for (const { item_id, brief } of revised) {
+    assert.match(brief, /join\.txt/, item_id);
+    assert.doesNotMatch(brief, /open a pull request|lease_ref/i, item_id);
+  }
+});
+
 test('an open project becomes a district with dated piece links; a failed live read uses the snapshot', async () => {
   const { loadDistricts } = await import('../src/data.js');
   const project = {

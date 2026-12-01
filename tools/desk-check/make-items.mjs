@@ -36,6 +36,10 @@ export function buildAllItems() {
         lantern: 'Mark at least three distinct lights.',
       }[kind] ?? 'Choose your own subject.';
     const path = 'plots/' + id + '.json';
+    // Preserve the published briefs for the first 19 completed lots.
+    const submitHint = id <= 'p019'
+      ? '. Open a pull request titled ' + id + ' adding only this file. Put the public lease_ref on the Lease line.'
+      : '. Submit only this file using the route you chose in the project join.txt.';
     return {
       item_id: id,
       title: kind[0].toUpperCase() + kind.slice(1) + ' plot ' + id,
@@ -58,9 +62,7 @@ export function buildAllItems() {
         id +
         ' sketch.txt or run node tools/desk-check/local.mjs ' +
         path +
-        '. Open a pull request titled ' +
-        id +
-        ' adding only this file. Put the public lease_ref on the Lease line.',
+        submitHint,
       acceptance:
         'At most 4096 bytes. Pass the base plot check for ' +
         kind +

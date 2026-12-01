@@ -1,3 +1,4 @@
+const worldSlug = 'common-ground';
 const api = 'https://loopfunder.com/api/desk';
 async function json(url, fetcher) {
   const r = await fetcher(url, { signal: AbortSignal.timeout(8000), credentials: 'omit', cache: 'no-cache' });
@@ -21,7 +22,7 @@ function pieceUrl(project, piece) {
     return 'https://github.com/' + project.repo + '/pull/' + piece.pr;
   return null;
 }
-export function readActivity(cursor, fetcher = fetch, project = 'common-ground') {
+export function readActivity(cursor, fetcher = fetch, project = worldSlug) {
   const query = new URLSearchParams({ action: 'activity' });
   if (project) query.set('project', project);
   if (cursor) query.set('since', cursor);
@@ -64,7 +65,7 @@ export async function liveDistricts(
   const [{ projects }, activity] = await Promise.all([json(api + '?action=projects', fetcher), globalRead]);
   if (!Array.isArray(projects)) throw Error('Missing project list');
   return Promise.all(
-    projects.map(async (p) => {
+    projects.filter((p) => p.slug !== worldSlug).map(async (p) => {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)) throw Error('Invalid project slug');
       const query = '&project=' + encodeURIComponent(p.slug);
       const board = await json(api + '?action=board' + query, fetcher);
@@ -106,7 +107,8 @@ export async function liveDistricts(
 
 export async function loadDistricts(fetcher = fetch, previous = []) {
   const globalRead = readActivity(null, fetcher, null).catch(() => null);
-  const baseline = previous.length ? previous : await json('./src/districts.json', fetcher).catch(() => []);
+  const snapshot = previous.length ? previous : await json('./src/districts.json', fetcher).catch(() => []);
+  const baseline = snapshot.filter((d) => d.slug !== worldSlug);
   try {
     return await liveDistricts(fetcher, baseline, globalRead);
   } catch {
@@ -114,6 +116,7 @@ export async function loadDistricts(fetcher = fetch, previous = []) {
     if (!activity) return baseline;
     const districts = new Map(baseline.map((d) => [d.slug, d]));
     for (const e of activity.events) {
+      if (e.project === worldSlug) continue;
       if (!districts.has(e.project) && /^[a-z0-9-]+$/.test(e.project))
         districts.set(e.project, {
           slug: e.project,

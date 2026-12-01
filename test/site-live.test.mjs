@@ -1,10 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { sample } from './plot-fixtures.mjs';
 import * as data from '../src/data.js';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/site-desk.json', import.meta.url)));
-const index = JSON.parse(readFileSync(new URL('../plots/index.json', import.meta.url)));
+// Match the initial three placements in the recorded timeline.
+const seedIds = ['p001', 'p002', 'p003'];
+const index = {
+  version: 1,
+  lots: [...seedIds, 'p014'].map((id) => ({ id })),
+  plots: seedIds.map((id) => ({ ...sample(id), author: 'Loopfunder' })),
+};
 const extra = { ...index.plots[0], id: 'p014' };
 const published = { ...index, plots: [...index.plots, extra] };
 const ids = (frame) => frame.plots.map((p) => p.id);

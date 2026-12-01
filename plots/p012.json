@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "p012",
+  "cells": [
+    "....ggggg.......",
+    "..gbrrrgggmfm...",
+    ".grrrrrcggfffg..",
+    ".grrrrrcggmfgg..",
+    ".gbcrcbclgggbi..",
+    ".llbbbblllggbig.",
+    ".lllcblyllllllg.",
+    ".lllbbllllllbl..",
+    ".sslttttttttbt..",
+    ".sstttttttttbtw.",
+    ".sstttnittttytw.",
+    ".systnibttpibtw.",
+    "wtstttnittbptww.",
+    "wwtttwwttwwtwwww",
+    "wwwwwwwwwwwwwwtw",
+    "wwwwwwwwwwwwwwww"
+  ],
+  "heights": [
+    "0000000000000000",
+    "0002333000121000",
+    "0034543200342000",
+    "0034543300230000",
+    "0023432210002200",
+    "0112221111002200",
+    "0211111211111100",
+    "0221232111111100",
+    "0221000000001000",
+    "0210000000001000",
+    "0220001300002000",
+    "0131014100121000",
+    "0010001200110000",
+    "0000000000000000",
+    "0000000000000000",
+    "0000000000000000"
+  ],
+  "lights": [
+    [
+      7,
+      6
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      2,
+      11
+    ]
+  ]
+}

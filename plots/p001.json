@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "p001",
+  "cells": [
+    "................",
+    ".mmmggggggggmmm.",
+    ".mmmggggggggmmm.",
+    ".mmrrrccccggfmm.",
+    ".mmrbrccccgffmm.",
+    ".ggrrrccccmmfgg.",
+    ".ggrrrccccmmggg.",
+    ".ggrrrccccmmfgg.",
+    ".ggrrrccccmffmg.",
+    ".llllllyllllfll.",
+    ".llllllllllllll.",
+    ".lllllllllyllll.",
+    ".gbpbpmlllgpgpg.",
+    ".gbbbbmlllggggg.",
+    ".gggmmmlllggggg.",
+    ".......lll......"
+  ],
+  "heights": [
+    "0000000000000000",
+    "0000000000000000",
+    "0000000000000000",
+    "0002234322003000",
+    "0002534322034300",
+    "0002234322003000",
+    "0002234322000000",
+    "0002234322003000",
+    "0002234322034300",
+    "0000000300003000",
+    "0000000000000000",
+    "0000000000300000",
+    "0011110000010100",
+    "0011110000000000",
+    "0000000000000000",
+    "0000000000000000"
+  ],
+  "lights": [
+    [
+      7,
+      9
+    ],
+    [
+      10,
+      11
+    ]
+  ]
+}

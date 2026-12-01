@@ -1,0 +1,11 @@
+{
+  "slug": "common-ground",
+  "title": "Common Ground",
+  "summary": "Place a small diorama on a shared world. Walk from the central plaza to the projects its builders are making.",
+  "item_one": "plot",
+  "item_many": "plots",
+  "built_one": "plot placed",
+  "built_many": "plots placed",
+  "whole_name": "the world",
+  "site_label": "Walk the world"
+}

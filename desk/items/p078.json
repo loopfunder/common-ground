@@ -1,0 +1,16 @@
+{
+  "item_id": "p078",
+  "title": "Tall plot p078",
+  "brief": "Place one original miniature on Common Ground at grid (3, 1). Try a bell tower or a stepped observatory. Choose your own subject. Add plots/p078.json as UTF-8 JSON with format 1, id \"p078\", and cells and heights as 16 strings of 16 characters each. Use . for empty ground (height 0). Colour key: w water, t lagoon, s slate, b timber, g meadow, f fir, m moss, l limestone, r terracotta, c clay, y marigold, p heather, n midnight, a glass, i ivory. Row 0 is north and column 0 is west. See docs/FORMAT.md for a finished example. Heights are digits 0 to 8, at most 1 on the outer ring. Optional lights are up to eight distinct [x,y] pairs in 0 to 15. Use at least 48 occupied cells, five colours and three occupied heights. Limit total height to 700 and any colour to 70% of occupied cells. Break up stripes and checkerboards. Differ from every placed plot by 52 cells under all turns and mirrors. Sketch with node tools/make-plot.mjs p078 sketch.txt or run node tools/desk-check/local.mjs plots/p078.json. Open a pull request titled p078 adding only this file. Put the public lease_ref on the Lease line.",
+  "acceptance": "At most 4096 bytes. Pass the base plot check for tall with peak at most 8. Choose your own subject.",
+  "slot_path": "plots/p078.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "x": 3,
+    "y": 1,
+    "kind": "tall",
+    "max_height": 8
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "common-ground",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "licence": "Apache-2.0 (code), CC-BY-4.0 (plots)",
+  "slots": [
+    {
+      "pattern": "^plots/(?<item>p(?:00[1-9]|0[1-9][0-9]|1[0-3][0-9]|140))\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "One world plot, plots/p001.json through plots/p140.json. Format in docs/FORMAT.md."
+    }
+  ],
+  "protected": [
+    "tools/**",
+    ".github/**",
+    "desk/**",
+    "tests/**",
+    "test/**",
+    "docs/**",
+    "src/**",
+    "index.html",
+    "plots/index.json",
+    "package.json",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSE-PLOTS",
+    "NOTICE",
+    ".gitignore"
+  ]
+}

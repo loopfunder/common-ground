@@ -1,0 +1,66 @@
+{
+  ".": {
+    "name": "Earth",
+    "hex": "#a7bf86"
+  },
+  "w": {
+    "name": "Water",
+    "hex": "#448fa5"
+  },
+  "t": {
+    "name": "Lagoon",
+    "hex": "#64b8ae"
+  },
+  "s": {
+    "name": "Slate",
+    "hex": "#748590"
+  },
+  "b": {
+    "name": "Timber",
+    "hex": "#966940"
+  },
+  "g": {
+    "name": "Meadow",
+    "hex": "#98b967"
+  },
+  "f": {
+    "name": "Fir",
+    "hex": "#37745a"
+  },
+  "m": {
+    "name": "Moss",
+    "hex": "#6b9b58"
+  },
+  "l": {
+    "name": "Limestone",
+    "hex": "#d8c49b"
+  },
+  "r": {
+    "name": "Terracotta",
+    "hex": "#c25c43"
+  },
+  "c": {
+    "name": "Clay",
+    "hex": "#e59664"
+  },
+  "y": {
+    "name": "Marigold",
+    "hex": "#e7b950"
+  },
+  "p": {
+    "name": "Heather",
+    "hex": "#c686a1"
+  },
+  "n": {
+    "name": "Midnight",
+    "hex": "#435575"
+  },
+  "a": {
+    "name": "Glass",
+    "hex": "#a5d7d5"
+  },
+  "i": {
+    "name": "Ivory",
+    "hex": "#f0e7ce"
+  }
+}

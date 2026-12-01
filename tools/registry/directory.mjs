@@ -1,3 +1,5 @@
+import { namedClaimUrl } from '../../src/claims.js';
+
 // Always usable without script or canvas. Written by the same publication pass as the index.
 const escape = (value) =>
   String(value).replace(
@@ -8,7 +10,8 @@ export function directory(index, districts) {
   const built = new Map(index.plots.map((p) => [p.id, p]));
   const lots = index.lots.map((l) => {
     const p = built.get(l.id),
-      url = p ? '../plots/' + l.id + '.json' : 'https://loopfunder.com/help-build/common-ground';
+      url = p ? '../plots/' + l.id + '.json' : namedClaimUrl(l.id);
+    if (!url) return '<li>' + escape(l.id) + ' · Seed plot</li>';
     return (
       '<li><a href="' +
       url +
@@ -17,7 +20,7 @@ export function directory(index, districts) {
       '</a> · ' +
       escape(l.kind) +
       ' · ' +
-      (p ? escape(p.author) : 'Open plot') +
+      (p ? escape(p.author) : 'Check availability') +
       '</li>'
     );
   });

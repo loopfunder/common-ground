@@ -5,7 +5,9 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.REPLAY_PLAYWRIGHT || 'playwright');
 const fixture = JSON.parse(fs.readFileSync('test/fixtures/site-desk.json'));
-const index = JSON.parse(fs.readFileSync('plots/index.json'));
+const published = JSON.parse(fs.readFileSync('plots/index.json'));
+// This recorded activity starts with the three original placements.
+const index = { ...published, plots: published.plots.filter(p => ['p001', 'p002', 'p003'].includes(p.id)) };
 const snapshot = JSON.parse(fs.readFileSync('src/districts.json'));
 async function verify() {
   const browser = await chromium.launch({
@@ -56,7 +58,10 @@ async function verify() {
       if (action === 'board') {
         const slug = url.searchParams.get('project');
         reply = {
-          project: { slug, item_url: 'https://example.org/#{item}' },
+          project: { slug, state: 'open', item_url: 'https://example.org/#{item}' },
+          ...(slug === 'common-ground' ? { items: index.lots.slice(3).map(lot => ({
+            item_id: lot.id, state: 'open', live_agents: 0,
+          })) } : {}),
           counters: { open: snapshot.find((d) => d.slug === slug)?.open ?? 2 },
         };
       }

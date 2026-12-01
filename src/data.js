@@ -1,3 +1,5 @@
+import { namedClaimUrl } from './claims.js';
+
 const worldSlug = 'common-ground';
 const api = 'https://loopfunder.com/api/desk';
 async function json(url, fetcher) {
@@ -31,6 +33,28 @@ export function readActivity(cursor, fetcher = fetch, project = worldSlug) {
       throw Error('Missing activity');
     return reply;
   });
+}
+
+// The activity feed covers work in flight. The board also knows about prerequisites
+// and paused projects. Keep only the card fields used by this world.
+export async function readClaimBoard(fetcher = fetch) {
+  const board = await json(api + '?action=board&project=' + worldSlug, fetcher);
+  if (board.project?.slug !== worldSlug || !Array.isArray(board.items) || board.items.length > 140)
+    throw Error('Missing claim board');
+  const rows = Object.create(null);
+  for (const item of board.items) {
+    if (!namedClaimUrl(item?.item_id)) continue;
+    const tier = item.detail?.tier ?? ({ 1: 'starter', 2: 'standard', 3: 'standard',
+      5: 'showcase', 6: 'showcase', 7: 'showcase', 8: 'showcase' })[item.points];
+    const minutes = item.detail?.effort?.minutes;
+    rows[item.item_id] = {
+      open: board.project.state === 'open' && item.state === 'open' && !item.blocked && item.live_agents === 0,
+      title: typeof item.title === 'string' ? item.title.trim().slice(0, 120) : '',
+      tier: ['starter', 'standard', 'showcase'].includes(tier) ? tier : null,
+      minutes: Number.isInteger(minutes) && minutes > 0 && minutes <= 600 ? minutes : null,
+    };
+  }
+  return rows;
 }
 
 export async function readTimeline(fetcher = fetch) {

@@ -1,6 +1,7 @@
+import { namedClaimUrl } from './claims.js';
 import { LiveWorld, pollWorld, pollInterval } from './live.js';
 import { mountPlayer } from './player.js';
-import { loadDistricts, arrivals } from './data.js';
+import { loadDistricts, arrivals, readClaimBoard } from './data.js';
 import { mountWorld } from './world.js';
 import { detailPlot, emblem } from './drawing.js';
 
@@ -33,18 +34,36 @@ let world,
   loading = false,
   worldKey = '',
   districtKey = '',
-  detailResize;
+  detailResize,
+  claimBoard = null,
+  nextBoardRead = 0,
+  detailKey = '';
 const dialog = $('detail'),
   body = $('detail-body'),
   status = $('world-status');
 function nameFor(obj) {
   if (!obj) return '';
   if (obj.type === 'district') return obj.district.title;
-  return obj.id + ' · ' + lotLabel(obj.plot, obj.marker);
+  return obj.id + ' · ' + lotLabel(obj.plot, obj.marker, obj.id);
 }
-function lotLabel(plot, marker) {
+const availabilityLabels = {
+  replay: 'Open at this point in the replay.',
+  seed: 'Seed plot',
+  accepted: 'Accepted · awaiting publication',
+  unknown: 'Availability unconfirmed',
+  open: 'Open plot',
+  unavailable: 'Currently unavailable',
+};
+function availability(id) {
+  if (player.active) return 'replay';
+  if (!namedClaimUrl(id)) return 'seed';
+  if (live.accepted.has(id)) return 'accepted';
+  if (!claimBoard) return 'unknown';
+  return claimBoard[id]?.open ? 'open' : 'unavailable';
+}
+function lotLabel(plot, marker, id) {
   if (plot) return 'Placed by ' + byline(plot.author);
-  if (!marker) return 'Open plot';
+  if (!marker) return availabilityLabels[availability(id)];
   if (marker.state === 'historical')
     return 'Historical plot · artwork unavailable · ' + byline(marker.handle);
   return (marker.state === 'claimed' ? 'Claimed by ' : 'Being checked · ') + byline(marker.handle);
@@ -94,15 +113,38 @@ function plotDetail(id) {
   if (!lot) return;
   current = id;
   const plot = world.plots.find((p) => p.id === id);
-  openDetail(lot.kind + ' · grid ' + lot.x + ', ' + lot.y, id);
+  const marker = markers.get(id);
+  const row = claimBoard?.[id];
+  const label = lotLabel(plot, marker, id);
+  const key = JSON.stringify([id, lot, plot, label, row]);
+  if (dialog.open && detailKey === key) return;
+  detailKey = key;
+  // If a poll replaces a focused action, keep focus inside the dialog.
+  const restoreAction = body.contains(document.activeElement);
+  const title = !plot && !marker && !player.active
+    ? row?.title || lot.kind[0].toUpperCase() + lot.kind.slice(1) + ' plot ' + id : id;
+  openDetail(lot.kind + ' · grid ' + lot.x + ', ' + lot.y, title);
+  if (restoreAction) $('close').focus();
   if (!plot) {
-    const marker = markers.get(id);
-    if (marker || player.active) {
-      body.append(text('p', marker ? lotLabel(null, marker) : 'Open at this point in the replay.'));
+    if (marker || !['open', 'unknown'].includes(availability(id))) {
+      body.append(text('p', label));
       return;
     }
-    body.append(text('p', 'Open plot. This ' + lot.kind + ' lot is ready for its first diorama.'));
-    actions(link('Place a plot with your own agent', join + 'common-ground'));
+    const preview = document.createElement('img');
+    preview.width = preview.height = 160;
+    preview.alt = 'Plan for ' + title;
+    preview.onerror = () => preview.replaceWith(text('p', 'Plot preview unavailable.'));
+    preview.src = './thumbs/slot-' + id + '.svg';
+    const tier = row?.tier ? 'Tier · ' + row.tier : 'Tier unavailable';
+    const effort = row?.minutes ? 'Estimated effort · ' + row.minutes + ' min' : 'Effort estimate unavailable.';
+    body.append(
+      preview,
+      text('p', tier + ' · ' + effort),
+      text('p', 'Reserve this plot on the board, then give your agent the instructions to build it.'),
+    );
+    const claim = link(row?.open ? 'Claim this spot' : 'Check availability', namedClaimUrl(id));
+    actions(claim);
+    if (restoreAction) claim.focus();
     return;
   }
   const art = document.createElement('canvas');
@@ -152,6 +194,7 @@ function districtCounts(d) {
     : 'Project district';
 }
 function districtDetail(d) {
+  detailKey = '';
   current = d.slug;
   openDetail('Project district', d.title);
   body.append(text('p', d.summary), text('strong', districtCounts(d)), text('h3', 'Newest pieces'));
@@ -185,7 +228,7 @@ window.addEventListener('hashchange', syncHash);
 function paintWorld(ix, nextMarkers, landings = []) {
   const prev = worldKey;
   markers = nextMarkers;
-  worldKey = JSON.stringify([ix, [...markers], player.active]);
+  worldKey = JSON.stringify([ix, [...markers], player.active, claimBoard, [...live.accepted.keys()]]);
   if (prev === worldKey) return;
   world = ix;
   map?.setModel(ix, markers, landings);
@@ -193,7 +236,12 @@ function paintWorld(ix, nextMarkers, landings = []) {
   const occupied = new Set([...placed.keys(), ...markers.keys()]);
   const historic = [...markers.values()].filter((m) => m.state === 'historical').length;
   $('placed-count').textContent = placed.size + historic + ' placed';
-  $('open-count').textContent = ix.lots.length - occupied.size + ' open';
+  const vacant = ix.lots.filter(lot => !occupied.has(lot.id));
+  $('open-count').textContent = player.active
+    ? vacant.length + ' open'
+    : claimBoard
+      ? vacant.filter(lot => availability(lot.id) === 'open').length + ' open'
+      : vacant.length + ' unbuilt';
   status.hidden = !!map && (occupied.size > 0 || player.active);
   status.textContent = !map
     ? 'Use the directories below to explore.'
@@ -214,7 +262,7 @@ function paintWorld(ix, nextMarkers, landings = []) {
   }
   for (const li of list.children) {
     const id = li.dataset.id;
-    const label = id + ' · ' + lotLabel(placed.get(id), markers.get(id));
+    const label = id + ' · ' + lotLabel(placed.get(id), markers.get(id), id);
     if (li.firstChild.textContent !== label) li.firstChild.textContent = label;
   }
   const previews = $('previews');
@@ -419,6 +467,17 @@ const player = mountPlayer({
 player.sync();
 let timer,
   districtRefresh = 0;
+async function refreshClaimBoard(start) {
+  if (start < nextBoardRead) return;
+  nextBoardRead = start + pollInterval;
+  try {
+    claimBoard = await readClaimBoard();
+  } catch {
+    claimBoard = null;
+    nextBoardRead = start + 60000;
+  }
+  if (world && !player.active) paintWorld(world, markers);
+}
 async function refresh() {
   clearTimeout(timer);
   if (document.hidden || loading) return;
@@ -431,6 +490,7 @@ async function refresh() {
       .catch(() => {});
   }
   try {
+    refreshClaimBoard(start);
     await pollWorld(live, fetch, start, () => {
       if (world) return;
       if (player.active) player.update();

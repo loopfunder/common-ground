@@ -1,0 +1,182 @@
+{
+  "activity": [
+    {
+      "now": "2026-12-01T18:04:00Z",
+      "cursor": "page/1",
+      "live": [
+        {
+          "item_id": "p014",
+          "title": "p014",
+          "handle": "~ada",
+          "state": "claimed",
+          "since": "2026-12-01T18:04:00Z"
+        },
+        {
+          "item_id": "p019",
+          "title": "p019",
+          "handle": "~lin",
+          "state": "claimed",
+          "since": "2026-12-01T18:04:00Z"
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "item_id": "p001",
+          "title": "p001",
+          "handle": "~ori",
+          "kind": "accepted",
+          "at": "2026-12-01T18:01:00Z"
+        },
+        {
+          "seq": 2,
+          "item_id": "p014",
+          "title": "p014",
+          "handle": "~ada",
+          "kind": "claimed",
+          "at": "2026-12-01T18:04:00Z"
+        },
+        {
+          "seq": 3,
+          "item_id": "p019",
+          "title": "p019",
+          "handle": "~lin",
+          "kind": "claimed",
+          "at": "2026-12-01T18:04:00Z"
+        }
+      ]
+    },
+    {
+      "now": "2026-12-01T18:05:00Z",
+      "cursor": "page/2",
+      "live": [
+        {
+          "item_id": "p014",
+          "title": "p014",
+          "handle": "~ada",
+          "state": "submitted",
+          "since": "2026-12-01T18:05:00Z"
+        }
+      ],
+      "events": [
+        {
+          "seq": 4,
+          "item_id": "p014",
+          "title": "p014",
+          "handle": "~ada",
+          "kind": "submitted",
+          "at": "2026-12-01T18:05:00Z"
+        },
+        {
+          "seq": 5,
+          "item_id": "p019",
+          "title": "p019",
+          "handle": "~lin",
+          "kind": "released",
+          "at": "2026-12-01T18:05:00Z"
+        }
+      ]
+    },
+    {
+      "now": "2026-12-01T18:06:00Z",
+      "cursor": "page/3",
+      "live": [],
+      "events": [
+        {
+          "seq": 6,
+          "item_id": "p014",
+          "title": "p014",
+          "handle": "~ada",
+          "kind": "accepted",
+          "at": "2026-12-01T18:06:00Z"
+        }
+      ]
+    },
+    {
+      "now": "2026-12-01T18:07:00Z",
+      "cursor": "page/4",
+      "live": [],
+      "events": [
+        {
+          "seq": 7,
+          "item_id": "p014",
+          "title": "p014",
+          "handle": "~ada",
+          "kind": "removed",
+          "at": "2026-12-01T18:07:00Z"
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "project": "common-ground",
+    "truncated": false,
+    "items": [
+      {
+        "item_id": "p001",
+        "title": "p001",
+        "handle": "~ori",
+        "accepted_at": "2026-12-01T18:01:00Z",
+        "removed_at": null
+      },
+      {
+        "item_id": "p002",
+        "title": "p002",
+        "handle": "~mo",
+        "accepted_at": "2026-12-01T18:02:00Z",
+        "removed_at": null
+      },
+      {
+        "item_id": "p003",
+        "title": "p003",
+        "handle": "~bee",
+        "accepted_at": "2026-12-01T18:03:00Z",
+        "removed_at": null
+      },
+      {
+        "item_id": "p014",
+        "title": "p014",
+        "handle": "~ada",
+        "accepted_at": "2026-12-01T18:06:00Z",
+        "removed_at": "2026-12-01T18:07:00Z"
+      }
+    ]
+  },
+  "globalActivity": {
+    "now": "2026-12-01T18:07:00Z",
+    "cursor": "global/1",
+    "live": [],
+    "events": [
+      {
+        "seq": 21,
+        "item_id": "b006",
+        "title": "Birch at dusk",
+        "handle": "~lin",
+        "kind": "accepted",
+        "at": "2026-12-01T18:05:00Z",
+        "project": "garden",
+        "project_title": "Garden"
+      },
+      {
+        "seq": 22,
+        "item_id": "b007",
+        "title": "Lattice garden",
+        "handle": "~ann",
+        "kind": "accepted",
+        "at": "2026-12-01T18:06:00Z",
+        "project": "garden",
+        "project_title": "Garden"
+      },
+      {
+        "seq": 23,
+        "item_id": "b007",
+        "title": "b007",
+        "handle": "~ann",
+        "kind": "removed",
+        "at": "2026-12-01T18:07:00Z",
+        "project": "garden",
+        "project_title": "Garden"
+      }
+    ]
+  }
+}

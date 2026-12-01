@@ -1,4 +1,6 @@
-import { loadWorld, loadDistricts, arrivals } from './data.js';
+import { LiveWorld, pollWorld, pollInterval } from './live.js';
+import { mountPlayer } from './player.js';
+import { loadDistricts, arrivals } from './data.js';
 import { mountWorld } from './world.js';
 import { detailPlot, emblem } from './drawing.js';
 
@@ -22,7 +24,9 @@ const button = (label, fn) => {
   return b;
 };
 const byline = (handle) =>
-  handle === 'unknown' ? 'Credit unavailable' : handle?.startsWith('~') ? handle : '@' + handle;
+  !handle || handle === 'unknown' ? 'Credit unavailable' : /^[~@]/.test(handle) ? handle : '@' + handle;
+const live = new LiveWorld();
+let markers = new Map();
 let world,
   districts = [],
   current = null,
@@ -36,14 +40,22 @@ const dialog = $('detail'),
 function nameFor(obj) {
   if (!obj) return '';
   if (obj.type === 'district') return obj.district.title;
-  return obj.id + ' · ' + (obj.plot ? byline(obj.plot.author) : 'Open plot');
+  return obj.id + ' · ' + lotLabel(obj.plot, obj.marker);
+}
+function lotLabel(plot, marker) {
+  if (plot) return 'Placed by ' + byline(plot.author);
+  if (!marker) return 'Open plot';
+  if (marker.state === 'historical')
+    return 'Historical plot · artwork unavailable · ' + byline(marker.handle);
+  return (marker.state === 'claimed' ? 'Claimed by ' : 'Being checked · ') + byline(marker.handle);
 }
 const map = mountWorld($('world'), {
   hover(obj) {
     const tip = $('tip');
     tip.textContent = nameFor(obj);
     tip.hidden = !obj;
-    if (obj && document.activeElement === $('world')) $('announce').textContent = tip.textContent;
+    if (obj && document.activeElement === $('world') && $('announce').textContent !== tip.textContent)
+      $('announce').textContent = tip.textContent;
   },
   open(obj) {
     if (obj.type === 'district') districtDetail(obj.district);
@@ -84,6 +96,11 @@ function plotDetail(id) {
   const plot = world.plots.find((p) => p.id === id);
   openDetail(lot.kind + ' · grid ' + lot.x + ', ' + lot.y, id);
   if (!plot) {
+    const marker = markers.get(id);
+    if (marker || player.active) {
+      body.append(text('p', marker ? lotLabel(null, marker) : 'Open at this point in the replay.'));
+      return;
+    }
     body.append(text('p', 'Open plot. This ' + lot.kind + ' lot is ready for its first diorama.'));
     actions(link('Place a plot with your own agent', join + 'common-ground'));
     return;
@@ -129,14 +146,15 @@ function pieceRow(piece) {
   );
   return li;
 }
+function districtCounts(d) {
+  return Number.isInteger(d.built) && Number.isInteger(d.open)
+    ? d.built + ' built · ' + d.open + ' open'
+    : 'Project district';
+}
 function districtDetail(d) {
   current = d.slug;
   openDetail('Project district', d.title);
-  body.append(
-    text('p', d.summary),
-    text('strong', d.built + ' built · ' + d.open + ' open'),
-    text('h3', 'Newest pieces'),
-  );
+  body.append(text('p', d.summary), text('strong', districtCounts(d)), text('h3', 'Newest pieces'));
   const ul = text('ul', '', 'pieces');
   ul.append(...d.recent.slice(0, 5).map(pieceRow));
   if (!d.recent.length) ul.append(text('li', 'The first accepted piece will appear here.'));
@@ -164,33 +182,44 @@ dialog.addEventListener('click', (e) => {
   }
 });
 window.addEventListener('hashchange', syncHash);
-function paintWorld(ix) {
+function paintWorld(ix, nextMarkers, landings = []) {
   const prev = worldKey;
-  worldKey = JSON.stringify(ix);
+  markers = nextMarkers;
+  worldKey = JSON.stringify([ix, [...markers], player.active]);
   if (prev === worldKey) return;
   world = ix;
-  map?.setModel(ix);
+  map?.setModel(ix, markers, landings);
   const placed = new Map(ix.plots.map((p) => [p.id, p]));
-  $('placed-count').textContent = placed.size + ' placed';
-  $('open-count').textContent = ix.lots.length - placed.size + ' open';
-  status.hidden = !!map && placed.size > 0;
+  const occupied = new Set([...placed.keys(), ...markers.keys()]);
+  const historic = [...markers.values()].filter((m) => m.state === 'historical').length;
+  $('placed-count').textContent = placed.size + historic + ' placed';
+  $('open-count').textContent = ix.lots.length - occupied.size + ' open';
+  status.hidden = !!map && (occupied.size > 0 || player.active);
   status.textContent = !map
     ? 'Use the directories below to explore.'
     : placed.size
       ? ''
       : 'The world is open. Place its first plot.';
   if (!map) $('directory').open = true;
-  $('lot-list').replaceChildren(
-    ...ix.lots.map((l) => {
-      const p = placed.get(l.id),
-        li = document.createElement('li');
-      li.append(link(l.id + ' · ' + (p ? byline(p.author) : 'Open ' + l.kind), '#' + l.id));
-      return li;
-    }),
-  );
+  const list = $('lot-list');
+  if (list.firstElementChild?.dataset.id !== ix.lots[0]?.id) {
+    list.replaceChildren(
+      ...ix.lots.map((l) => {
+        const li = text('li', '');
+        li.dataset.id = l.id;
+        li.append(link(l.id, '#' + l.id));
+        return li;
+      }),
+    );
+  }
+  for (const li of list.children) {
+    const id = li.dataset.id;
+    const label = id + ' · ' + lotLabel(placed.get(id), markers.get(id));
+    if (li.firstChild.textContent !== label) li.firstChild.textContent = label;
+  }
   const previews = $('previews');
   previews.replaceChildren(
-    ...ix.plots.slice(0, 3).map((plot) => {
+    ...(player.active ? [] : ix.plots.slice(0, 3)).map((plot) => {
       const lot = ix.lots.find((l) => l.id === plot.id),
         li = document.createElement('li'),
         entry = link('', '#' + plot.id);
@@ -211,9 +240,9 @@ function paintWorld(ix) {
       return li;
     }),
   );
-  $('shelf').hidden = !ix.plots.length;
+  $('shelf').hidden = player.active || !ix.plots.length;
   $('directory-count').textContent = String(ix.lots.length);
-  syncHash();
+  if (/^#p\d{3}$/.test(location.hash)) syncHash();
 }
 function districtList() {
   const list = $('district-list'),
@@ -224,7 +253,7 @@ function districtList() {
       const li = document.createElement('li'),
         b = button('', () => districtDetail(d)),
         name = text('span', '');
-      name.append(text('strong', d.title), text('small', d.built + ' built · ' + d.open + ' open'));
+      name.append(text('strong', d.title), text('small', districtCounts(d)));
       b.append(emblem(d.slug), name);
       li.append(b);
       return li;
@@ -241,6 +270,7 @@ function paintDistricts(ds) {
   map?.setDistricts(ds);
   $('district-count').textContent = String(ds.length);
   districtList();
+  if (dialog.open && ds.some((d) => d.slug === current)) districtDetail(ds.find((d) => d.slug === current));
   const items = arrivals(ds).slice(0, 12);
   $('feed').replaceChildren(
     ...items.map((p) => {
@@ -252,32 +282,174 @@ function paintDistricts(ds) {
   if (!items.length) $('feed').append(text('li', 'Accepted pieces will appear here as the districts grow.'));
 }
 $('search').addEventListener('input', districtList);
-async function refresh() {
-  if (loading) return;
-  loading = true;
-  await Promise.allSettled([
-    loadWorld()
-      .then(paintWorld)
-      .catch(() => {
-        if (!world) {
-          status.hidden = false;
-          status.textContent = 'World data is unavailable. Try reloading.';
-          $('placed-count').textContent = 'Unavailable';
-          $('lot-list').replaceChildren(text('li', 'Plot directory unavailable.'));
-        }
-      }),
-    loadDistricts()
-      .then(paintDistricts)
-      .catch(() => {
-        if (!districtKey) {
-          $('district-list').replaceChildren(text('li', 'District data is unavailable.'));
-          $('feed').replaceChildren(text('li', 'Arrival data is unavailable.'));
-        }
-      }),
-  ]);
-  loading = false;
+function relative(iso) {
+  const mins = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 60000));
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + 'm ago';
+  if (mins < 1440) return Math.floor(mins / 60) + 'h ago';
+  return Math.floor(mins / 1440) + 'd ago';
 }
+
+function paintStrip(ix) {
+  const placed = new Set(ix.plots.map((p) => p.id));
+  const rows = [...live.live.values()]
+    .filter((r) => !placed.has(r.item_id))
+    .map((r) => ({
+      id: r.item_id,
+      label: r.state === 'claimed' ? 'Claimed' : 'Being checked',
+      state: r.state === 'claimed' ? 'claimed' : 'checking',
+      handle: r.handle,
+      at: r.since,
+    }));
+  const latest = new Map();
+  for (const e of live.events) {
+    if (['accepted', 'removed', 'released', 'rejected'].includes(e.kind)) latest.set(e.item_id, e);
+  }
+  for (const [id, e] of live.withdrawals) {
+    if (latest.get(id)?.kind !== 'removed' && !placed.has(id)) latest.set(id, e);
+  }
+  for (const id of live.observed.keys()) {
+    if (placed.has(id) && latest.get(id)?.kind !== 'accepted') latest.delete(id);
+  }
+  const history = [...latest.values()]
+    .filter((e) => !live.live.has(e.item_id))
+    .map((e) => ({
+      id: e.item_id,
+      state: e.kind,
+      handle: e.handle,
+      at: e.at,
+      label:
+        e.kind === 'accepted'
+          ? placed.has(e.item_id)
+            ? 'Placed by'
+            : 'Awaiting publication'
+          : e.kind === 'removed'
+            ? 'Removed'
+            : 'Reopened',
+    }));
+  for (const p of ix.plots)
+    if (!latest.has(p.id))
+      history.push({
+        id: p.id,
+        label: 'Placed by',
+        handle: p.author,
+        state: 'accepted',
+        at: live.observed.get(p.id),
+      });
+  history.sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0));
+  rows.push(...history.slice(0, 6));
+  const list = $('now-list');
+  // Keep existing nodes on an unchanged poll. Relative time updates are silent.
+  if (!rows.length) {
+    if (!list.querySelector('[data-empty]')) {
+      const empty = text('li', 'The first placement will appear here.');
+      empty.dataset.empty = 'true';
+      list.replaceChildren(empty);
+    }
+    return;
+  }
+  const old = new Map([...list.children].map((li) => [li.dataset.key, li]));
+  for (const [i, row] of rows.entries()) {
+    const key = JSON.stringify(row);
+    let li = old.get(key);
+    if (!li) {
+      li = text('li', '');
+      li.dataset.key = key;
+      li.dataset.state = row.state;
+      const title =
+        row.label === 'Placed by'
+          ? row.id + ' · Placed by ' + byline(row.handle)
+          : row.id + ' · ' + row.label;
+      li.append(link(title, '#' + row.id), text('small', ''));
+    }
+    const subtitle = [
+      row.label === 'Placed by' ? '' : byline(row.handle),
+      row.at ? relative(row.at) : 'Published plot',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    li.lastChild.setAttribute('aria-live', 'off');
+    if (li.lastChild.textContent !== subtitle) li.lastChild.textContent = subtitle;
+    if (list.children[i] !== li) list.insertBefore(li, list.children[i] ?? null);
+    old.delete(key);
+  }
+  for (const li of old.values()) li.remove();
+}
+
+let lastLiveIds;
+function showLive(animate = true) {
+  const ix = live.world();
+  if (!ix) return;
+  const plots = ix.plots.map((p) => (live.credit(p.id) ? { ...p, author: live.credit(p.id) } : p));
+  const landing = animate && lastLiveIds ? plots.filter((p) => !lastLiveIds.has(p.id)) : [];
+  lastLiveIds = new Set(plots.map((p) => p.id));
+  const visibleMarkers = new Map([...live.live].filter(([id]) => !lastLiveIds.has(id)));
+  paintWorld(
+    { ...ix, plots },
+    visibleMarkers,
+    landing.map((p) => ({ id: p.id, label: 'Placed by ' + byline(p.author) })),
+  );
+  paintStrip(ix);
+}
+
+const player = mountPlayer({
+  getWorld: () => live.world(),
+  restore() {
+    map?.clearLandings();
+    showLive(false);
+  },
+  render(frame, end, animate) {
+    const ix = live.world();
+    if (!ix) return;
+    const plots = end
+      ? ix.plots.map((p) => (live.credit(p.id) ? { ...p, author: live.credit(p.id) } : p))
+      : frame.plots;
+    const occupied = new Set(plots.map((p) => p.id));
+    const footprints = end
+      ? new Map([...live.live].filter(([id]) => !occupied.has(id)))
+      : new Map(frame.footprints.map((r) => [r.item_id, { ...r, state: 'historical' }]));
+    const landings =
+      animate && frame.last && !frame.last.remove
+        ? [{ id: frame.last.item.item_id, label: 'Placed by ' + byline(frame.last.item.handle) }]
+        : [];
+    if (!animate) map?.clearLandings();
+    paintWorld({ ...ix, plots }, footprints, landings);
+  },
+});
+player.sync();
+let timer,
+  districtRefresh = 0;
+async function refresh() {
+  clearTimeout(timer);
+  if (document.hidden || loading) return;
+  loading = true;
+  const start = Date.now();
+  if (start >= districtRefresh) {
+    districtRefresh = start + 60000;
+    loadDistricts(fetch, districts)
+      .then(paintDistricts)
+      .catch(() => {});
+  }
+  try {
+    await pollWorld(live, fetch, start, () => {
+      if (world) return;
+      if (player.active) player.update();
+      else showLive(false);
+    });
+    if (player.active) player.update();
+    else showLive();
+    if (!live.index) {
+      status.hidden = false;
+      status.textContent = 'World data is unavailable. Try reloading.';
+      $('placed-count').textContent = 'Unavailable';
+    }
+  } finally {
+    loading = false;
+    if (!document.hidden) timer = setTimeout(refresh, Math.max(0, pollInterval - (Date.now() - start)));
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearTimeout(timer);
+  else refresh();
+});
 refresh();
-setInterval(() => {
-  if (!document.hidden) refresh();
-}, 60000);

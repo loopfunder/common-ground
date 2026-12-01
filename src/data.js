@@ -1,6 +1,6 @@
 const api = 'https://loopfunder.com/api/desk';
 async function json(url, fetcher) {
-  const r = await fetcher(url, { signal: AbortSignal.timeout(8000), credentials: 'omit' });
+  const r = await fetcher(url, { signal: AbortSignal.timeout(8000), credentials: 'omit', cache: 'no-cache' });
   if (!r.ok) throw Error('Data unavailable');
   return r.json();
 }
@@ -21,34 +21,74 @@ function pieceUrl(project, piece) {
     return 'https://github.com/' + project.repo + '/pull/' + piece.pr;
   return null;
 }
-export async function liveDistricts(fetcher = fetch) {
-  const { projects } = await json(api + '?action=projects', fetcher);
+export function readActivity(cursor, fetcher = fetch, project = 'common-ground') {
+  const query = new URLSearchParams({ action: 'activity' });
+  if (project) query.set('project', project);
+  if (cursor) query.set('since', cursor);
+  return json(api + '?' + query, fetcher).then((reply) => {
+    if (!Array.isArray(reply?.events) || !Array.isArray(reply.live) || typeof reply.cursor !== 'string')
+      throw Error('Missing activity');
+    return reply;
+  });
+}
+
+export async function readTimeline(fetcher = fetch) {
+  const reply = await json(api + '?action=timeline&project=common-ground', fetcher);
+  if (reply?.project !== 'common-ground' || !Array.isArray(reply.items)) throw Error('Missing history');
+  return reply;
+}
+
+function districtPieces(project, recent, events) {
+  const pieces = new Map(recent.map((p) => [p.id, p]));
+  for (const e of events) {
+    if (e.project !== project.slug || !e.item_id || !Number.isFinite(Date.parse(e.at))) continue;
+    if (e.kind === 'removed') pieces.delete(e.item_id);
+    if (e.kind !== 'accepted') continue;
+    const prev = pieces.get(e.item_id);
+    pieces.set(e.item_id, {
+      id: e.item_id,
+      title: e.piece_title || e.title || prev?.title || e.item_id,
+      handle: e.handle,
+      merged_at: e.at,
+      url: pieceUrl(project, e) || prev?.url || null,
+    });
+  }
+  return [...pieces.values()].sort((a, b) => Date.parse(b.merged_at) - Date.parse(a.merged_at)).slice(0, 12);
+}
+
+export async function liveDistricts(
+  fetcher = fetch,
+  baseline = [],
+  globalRead = readActivity(null, fetcher, null).catch(() => null),
+) {
+  const [{ projects }, activity] = await Promise.all([json(api + '?action=projects', fetcher), globalRead]);
   if (!Array.isArray(projects)) throw Error('Missing project list');
   return Promise.all(
     projects.map(async (p) => {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)) throw Error('Invalid project slug');
       const query = '&project=' + encodeURIComponent(p.slug);
-      const [board, activity] = await Promise.all(
-        ['board', 'recent'].map((a) => json(api + '?action=' + a + query, fetcher)),
-      );
+      const board = await json(api + '?action=board' + query, fetcher);
       if (
         board.project?.slug !== p.slug ||
         !Number.isInteger(board.counters?.open) ||
-        !Number.isInteger(p.built) ||
-        !Array.isArray(activity.recent)
+        !Number.isInteger(p.built)
       )
         throw Error('Incomplete district');
-      const recent = activity.recent
-        .filter((r) => typeof r.item_id === 'string' && Number.isFinite(Date.parse(r.merged_at)))
-        .sort((a, b) => Date.parse(b.merged_at) - Date.parse(a.merged_at))
-        .slice(0, 12)
-        .map((r) => ({
-          id: r.item_id,
-          title: r.title || r.item_id,
-          handle: r.handle,
-          url: pieceUrl(board.project, r),
-          merged_at: r.merged_at,
-        }));
+      const project = { ...p, ...board.project };
+      let recent = baseline.find((d) => d.slug === p.slug)?.recent ?? [];
+      if (!activity) {
+        // Older desks only publish the per-project recent feed.
+        const legacy = await json(api + '?action=recent' + query, fetcher);
+        recent = legacy.recent
+          .filter((r) => r.item_id && Number.isFinite(Date.parse(r.merged_at)))
+          .map((r) => ({
+            id: r.item_id,
+            title: r.piece_title || r.title || r.item_id,
+            handle: r.handle,
+            merged_at: r.merged_at,
+            url: pieceUrl(project, r),
+          }));
+      }
       return {
         slug: p.slug,
         title: p.title || p.slug,
@@ -57,16 +97,35 @@ export async function liveDistricts(fetcher = fetch) {
         built: p.built,
         total: p.total,
         open: board.counters.open,
-        recent,
+        item_url: project.item_url,
+        recent: districtPieces(project, recent, activity?.events ?? []),
       };
     }),
   );
 }
-export async function loadDistricts(fetcher = fetch) {
+
+export async function loadDistricts(fetcher = fetch, previous = []) {
+  const globalRead = readActivity(null, fetcher, null).catch(() => null);
+  const baseline = previous.length ? previous : await json('./src/districts.json', fetcher).catch(() => []);
   try {
-    return await liveDistricts(fetcher);
+    return await liveDistricts(fetcher, baseline, globalRead);
   } catch {
-    return json('./src/districts.json', fetcher);
+    const activity = await globalRead;
+    if (!activity) return baseline;
+    const districts = new Map(baseline.map((d) => [d.slug, d]));
+    for (const e of activity.events) {
+      if (!districts.has(e.project) && /^[a-z0-9-]+$/.test(e.project))
+        districts.set(e.project, {
+          slug: e.project,
+          title: e.project_title || e.project,
+          recent: [],
+          summary: '',
+        });
+    }
+    return [...districts.values()].map((d) => ({
+      ...d,
+      recent: districtPieces(d, d.recent, activity.events),
+    }));
   }
 }
 export async function loadWorld(fetcher = fetch) {

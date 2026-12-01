@@ -43,6 +43,102 @@ function pad(p, x, y, seed, active) {
     ctx.setLineDash([]);
   }
 }
+function worksite(p, x, y, state, time) {
+  const check = state !== 'claimed';
+  const { ctx, block, pos } = p;
+  const beam = '#d6ab63';
+  p.tile(x + 0.08, y + 0.08, 0.84, 0.84, 0.01, check ? '#b8d5bc' : '#deca92');
+  if (check) {
+    ctx.save();
+    ctx.strokeStyle = '#235e66';
+    ctx.lineWidth = 1.5 + (1 + Math.sin(time / 290)) * 1.2;
+    ctx.beginPath();
+    [
+      [0.04, 0.04],
+      [0.96, 0.04],
+      [0.96, 0.96],
+      [0.04, 0.96],
+    ].forEach(([a, b], i) => ctx[i ? 'lineTo' : 'moveTo'](...pos(x + a, y + b, 0.02)));
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+  // Timber posts support a plank deck, with a pennant above the rear corner.
+  for (const dx of [0.21, 0.72])
+    for (const dy of [0.2, 0.68]) block(x + dx, y + dy, 0.055, 0.055, 0, 0.49, beam);
+  for (const dy of [0.2, 0.68]) block(x + 0.21, y + dy, 0.57, 0.055, 0.34, 0.07, beam);
+  for (const dx of [0.21, 0.72]) block(x + dx, y + 0.2, 0.055, 0.53, 0.34, 0.07, beam);
+  for (const dy of [0.21, 0.35]) block(x + 0.18, y + dy, 0.62, 0.12, 0.41, 0.035, '#f2d9a0');
+  block(x + 0.72, y + 0.2, 0.043, 0.043, 0.41, 0.52, '#795737');
+  p.face(
+    [
+      [x + 0.74, y + 0.22, 0.93],
+      [x + 1.1, y + 0.22, 0.86],
+      [x + 0.74, y + 0.22, 0.72],
+    ],
+    check ? '#296879' : '#c36936',
+  );
+  if (check) {
+    const [cx, cy] = pos(x + 0.47, y + 0.48, 0.76);
+    ctx.fillStyle = '#205564';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff2c4';
+    ctx.font = 'bold 10px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('···', cx, cy + 3);
+  }
+}
+
+function workLabels(p, objects, selected, w, h) {
+  const { ctx } = p;
+  const active = objects.filter((o) => o.marker && o.marker.state !== 'historical');
+  active.sort((a, b) => (a.id === selected?.id ? -1 : b.id === selected?.id ? 1 : a.id.localeCompare(b.id)));
+  const signs = active
+    .map((o) => {
+      const [x, y] = p.pos(o.x + 0.5, o.y + 0.5, 0.55);
+      return { o, x, y };
+    })
+    .filter((s) => s.x > 5 && s.x < w - 5 && s.y > 28 && s.y < h - 20)
+    .slice(0, 2)
+    .sort((a, b) => a.x - b.x);
+  ctx.save();
+  ctx.font = '600 11px system-ui';
+  ctx.textAlign = 'left';
+  ctx.lineWidth = 1;
+  let previous;
+  signs.forEach(({ o, x, y }, i) => {
+    const claimed = o.marker.state === 'claimed';
+    const label = (claimed ? 'Building' : 'Being checked') + ' · ' + o.marker.handle;
+    const width = Math.min(w * 0.58, ctx.measureText(label).width + 18);
+    const left = clamp(i ? x + 12 : x - width - 12, 4, w - width - 4);
+    let top = clamp(y - 42, 38, h - 50);
+    if (previous && left < previous.right + 3 && top < previous.bottom + 3 && top + 23 > previous.top - 3)
+      top = previous.top > 67 ? previous.top - 29 : previous.bottom + 6;
+    previous = { right: left + width, top, bottom: top + 22 };
+    ctx.strokeStyle = claimed ? '#84542b' : '#295c62';
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x, y - 7);
+    ctx.lineTo(clamp(x, left + 6, left + width - 6), top + 21);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = claimed ? '#fff0cb' : '#edf8ee';
+    ctx.beginPath();
+    ctx.roundRect(left, top, width, 22, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = claimed ? '#71401f' : '#204e51';
+    ctx.fillText(label, left + 9, top + 15, width - 18);
+  });
+  ctx.restore();
+  return signs.length;
+}
+
 function ocean(ctx, w, h, time) {
   const grad = ctx.createLinearGradient(0, 0, w * 0.24, h);
   grad.addColorStop(0, '#c6ded0');
@@ -72,6 +168,8 @@ export function mountWorld(canvas, callbacks) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let model = null,
     districts = [],
+    markers = new Map(),
+    landings = new Map(),
     objects = [],
     view,
     day = 'cycle',
@@ -91,13 +189,22 @@ export function mountWorld(canvas, callbacks) {
   function collect() {
     if (!model) return;
     const built = new Map(model.plots.map((p) => [p.id, p]));
-    objects = model.lots.map((l) => ({ ...l, plot: built.get(l.id), type: 'lot' }));
+    objects = model.lots.map((l) => ({
+      ...l,
+      plot: built.get(l.id),
+      marker: markers.get(l.id),
+      type: 'lot',
+    }));
     objects.push({ x: 5.5, y: 5.5, type: 'plaza' });
     districts.forEach((district, i) => {
       const [x, y] = perimeter(i, districts.length);
       objects.push({ x: x - 0.5, y: y - 0.5, type: 'district', district });
     });
     objects.sort((a, b) => a.x + a.y - b.x - b.y);
+    if (selected?.type === 'lot') {
+      selected = objects.find((o) => o.id === selected.id);
+      callbacks.hover(selected);
+    }
   }
   function lotSprite(p, obj, phase) {
     const key = obj.id + ':' + phase;
@@ -169,6 +276,7 @@ export function mountWorld(canvas, callbacks) {
         ][side];
         if (i % 5 !== 2) edges.push({ x: x - 0.5, y: y - 0.5, type: 'trees', seed: side * 21 + i });
       }
+    const labels = [];
     const ordered = [...objects, ...edges].sort((a, b) => a.x + a.y - b.x - b.y);
     for (const obj of ordered) {
       const { x, y } = obj;
@@ -181,8 +289,25 @@ export function mountWorld(canvas, callbacks) {
         const [cx, cy] = p.pos(x + 0.5, y + 0.5, 0.32);
         hits.push({ obj, cx, cy, dx: s * 0.68, dy: s * 0.85 });
       } else {
-        if (obj.plot) lotSprite(p, obj, phase);
-        else pad(p, x, y, hash(obj.id), obj.id === selected?.id);
+        if (obj.plot) {
+          const landing = landings.get(obj.id);
+          const age = landing ? Math.max(0, time - landing.start) : Infinity;
+          if (landing && age >= 2800) landings.delete(obj.id);
+          ctx.save();
+          if (age < 2800 && !reduced.matches) {
+            p.tile(x + 0.01, y + 0.01, 0.98, 0.98, 0.018, '#ffe495');
+            ctx.translate(0, -s * 0.72 * Math.max(0, 1 - age / 640) ** 2);
+            labels.push({ obj, label: landing.label });
+          }
+          lotSprite(p, obj, phase);
+          ctx.restore();
+        } else {
+          pad(p, x, y, hash(obj.id), obj.id === selected?.id);
+          if (obj.marker?.state === 'historical') {
+            p.block(x + 0.12, y + 0.12, 0.76, 0.76, 0, 0.09, '#bed0be');
+            p.tile(x + 0.21, y + 0.21, 0.58, 0.58, 0.091, '#77968a');
+          } else if (obj.marker) worksite(p, x, y, obj.marker.state, reduced.matches ? 0 : time);
+        }
       }
     }
     if (shade > 0) {
@@ -206,7 +331,8 @@ export function mountWorld(canvas, callbacks) {
           }
     }
     const [cx, cy] = p.pos(6, 6, 1.93);
-    if (!selected) {
+    const signCount = labels.length ? 0 : workLabels(p, objects, selected, w, h);
+    if (!selected && !labels.length && !signCount) {
       ctx.save();
       ctx.font = '600 10px monospace';
       ctx.textAlign = 'center';
@@ -228,6 +354,20 @@ export function mountWorld(canvas, callbacks) {
       ctx.arc(hx, hy, 4, 0, Math.PI * 2);
       ctx.fill();
     }
+    if (labels.length) {
+      const { obj, label } = labels.at(-1);
+      const [lx, ly] = p.pos(obj.x + 0.5, obj.y + 0.5, 0.85);
+      ctx.save();
+      ctx.font = '600 11px system-ui';
+      ctx.textAlign = 'center';
+      const width = Math.min(w - 8, ctx.measureText(label).width + 16);
+      const tx = clamp(lx, width / 2 + 3, w - width / 2 - 3);
+      ctx.fillStyle = '#294e3e';
+      ctx.fillRect(tx - width / 2, ly - 21, width, 19);
+      ctx.fillStyle = '#fff5d4';
+      ctx.fillText(label, tx, ly - 8, width - 8);
+      ctx.restore();
+    }
     const display =
       shade > 0.28 ? 'Night' : day === 'day' ? 'Day · fixed' : day === 'cycle' ? 'Daylight' : 'Night';
     callbacks.sky(display);
@@ -243,7 +383,11 @@ export function mountWorld(canvas, callbacks) {
   }
   function tick(t) {
     last = t;
-    if (active && !document.hidden && (dirty || (!reduced.matches && t - frame > 490))) {
+    if (
+      active &&
+      !document.hidden &&
+      (dirty || (!reduced.matches && t - frame > (landings.size || markers.size ? 48 : 490)))
+    ) {
       draw(t);
       frame = t;
     }
@@ -274,7 +418,8 @@ export function mountWorld(canvas, callbacks) {
   function magnify(f, before, after = before) {
     const next = clamp(zoom * f, 0.65, 5);
     if (before) {
-      const ox = w / 2, oy = h * 0.49;
+      const ox = w / 2,
+        oy = h * 0.49;
       panX = (panX + ox - before[0]) * (next / zoom) + after[0] - ox;
       panY = (panY + oy - before[1]) * (next / zoom) + after[1] - oy;
     }
@@ -405,11 +550,19 @@ export function mountWorld(canvas, callbacks) {
     draw();
   };
   return {
-    setModel(value) {
+    setModel(value, nextMarkers = new Map(), arrivals = []) {
+      if (model?.palette !== value.palette) sprites.clear();
       model = value;
-      sprites.clear();
+      markers = nextMarkers;
+      const present = new Set(value.plots.map((p) => p.id));
+      for (const id of landings.keys()) if (!present.has(id)) landings.delete(id);
+      if (!reduced.matches)
+        for (const { id, label } of arrivals) landings.set(id, { start: performance.now(), label });
       collect();
-      resize();
+      draw(performance.now());
+    },
+    clearLandings() {
+      landings.clear();
     },
     setDistricts(value) {
       districts = value;

@@ -20,13 +20,15 @@ const read = value => claims.readClaimBoard(async (url, options) => {
 });
 
 test('claim cards use the named public board row and honest effort metadata', async () => {
-  const data = await read(board);
+  const { rows: data, contributed, open } = await read(board);
+  assert.equal(contributed, 1);
+  assert.equal(open, 1);
   assert.deepEqual(data.p020, { open: true, title: 'Lantern plot p020', tier: 'starter', minutes: null });
   assert.equal(data.p021.tier, 'showcase');
   assert.equal(data.p021.minutes, 35);
   for (const id of ['p022', 'p023', 'p024', 'p025']) assert.equal(data[id].open, false);
   assert.equal(data.p026, undefined);
-  assert.equal((await read({ ...board, project: { ...board.project, state: 'paused' } })).p020.open, false);
+  assert.equal((await read({ ...board, project: { ...board.project, state: 'paused' } })).rows.p020.open, false);
   await assert.rejects(read({ ...board, project: { slug: 'other' } }));
   await assert.rejects(read({ ...board, items: Array(141).fill(board.items[0]) }));
 });
@@ -43,4 +45,14 @@ test('the static directory gives each unbuilt desk lot its own availability link
     assert.ok(html.includes('<a href="' + href + '">' + id + '</a>'), id);
   }
   assert.equal((html.match(/\?claim=/g) || []).length, index.lots.length - placed.size);
+});
+
+test('the static plot list distinguishes GitHub credit, desk handles and studio attribution', () => {
+  const html = directory({
+    lots: ['p001', 'p002', 'p003'].map(id => ({ id, kind: 'meadow' })),
+    plots: [{ id: 'p001', author: 'lin' }, { id: 'p002', author: '~bea' }, { id: 'p003', author: 'Loopfunder' }],
+  }, []);
+  assert.match(html, /meadow · @lin</);
+  assert.match(html, /meadow · ~bea</);
+  assert.match(html, /meadow · Loopfunder</);
 });

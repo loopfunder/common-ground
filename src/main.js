@@ -1,4 +1,4 @@
-import { namedClaimUrl } from './claims.js';
+import { byline, namedClaimUrl } from './claims.js';
 import { LiveWorld, pollWorld, pollInterval } from './live.js';
 import { mountPlayer } from './player.js';
 import { loadDistricts, arrivals, readClaimBoard } from './data.js';
@@ -24,8 +24,6 @@ const button = (label, fn) => {
   b.onclick = fn;
   return b;
 };
-const byline = (handle) =>
-  !handle || handle === 'unknown' ? 'Credit unavailable' : /^[~@]/.test(handle) ? handle : '@' + handle;
 const live = new LiveWorld();
 let markers = new Map();
 let world,
@@ -59,7 +57,7 @@ function availability(id) {
   if (!namedClaimUrl(id)) return 'seed';
   if (live.accepted.has(id)) return 'accepted';
   if (!claimBoard) return 'unknown';
-  return claimBoard[id]?.open ? 'open' : 'unavailable';
+  return claimBoard.rows[id]?.open ? 'open' : 'unavailable';
 }
 function lotLabel(plot, marker, id) {
   if (plot) return 'Placed by ' + byline(plot.author);
@@ -114,7 +112,7 @@ function plotDetail(id) {
   current = id;
   const plot = world.plots.find((p) => p.id === id);
   const marker = markers.get(id);
-  const row = claimBoard?.[id];
+  const row = claimBoard?.rows[id];
   const label = lotLabel(plot, marker, id);
   const key = JSON.stringify([id, lot, plot, label, row]);
   if (dialog.open && detailKey === key) return;
@@ -235,13 +233,16 @@ function paintWorld(ix, nextMarkers, landings = []) {
   const placed = new Map(ix.plots.map((p) => [p.id, p]));
   const occupied = new Set([...placed.keys(), ...markers.keys()]);
   const historic = [...markers.values()].filter((m) => m.state === 'historical').length;
-  $('placed-count').textContent = placed.size + historic + ' placed';
-  const vacant = ix.lots.filter(lot => !occupied.has(lot.id));
-  $('open-count').textContent = player.active
-    ? vacant.length + ' open'
-    : claimBoard
-      ? vacant.filter(lot => availability(lot.id) === 'open').length + ' open'
-      : vacant.length + ' unbuilt';
+  if (player.active) {
+    $('placed-count').textContent = (placed.size + historic) + ' placed';
+    $('open-count').textContent = ix.lots.filter(lot => !occupied.has(lot.id)).length + ' unbuilt';
+  } else if (claimBoard) {
+    $('placed-count').textContent = claimBoard.contributed + ' contributed';
+    $('open-count').textContent = claimBoard.open + ' open';
+  } else {
+    $('placed-count').textContent = placed.size + ' on map';
+    $('open-count').textContent = 'Availability unknown';
+  }
   status.hidden = !!map && (occupied.size > 0 || player.active);
   status.textContent = !map
     ? 'Use the directories below to explore.'

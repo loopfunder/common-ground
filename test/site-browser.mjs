@@ -57,10 +57,11 @@ async function verify() {
       if (action === 'projects') reply = { projects: snapshot };
       if (action === 'board') {
         const slug = url.searchParams.get('project');
+        const accepted = new Set(capture.events.filter(event => event.kind === 'accepted').map(event => event.item_id));
         reply = {
           project: { slug, state: 'open', item_url: 'https://example.org/#{item}' },
           ...(slug === 'common-ground' ? { items: index.lots.slice(3).map(lot => ({
-            item_id: lot.id, state: 'open', live_agents: 0,
+            item_id: lot.id, state: accepted.has(lot.id) ? 'merged' : 'open', live_agents: 0,
           })) } : {}),
           counters: { open: snapshot.find((d) => d.slug === slug)?.open ?? 2 },
         };
@@ -126,13 +127,13 @@ async function verify() {
     assert.match(await page.locator('#lot-list li[data-id="p019"]').textContent(), /Open plot/);
     capture = fixture.activity[2];
     await poll(() => document.querySelector('#now-list').innerText.includes('Awaiting publication'));
-    assert.match(await page.locator('#placed-count').innerText(), /^3 /);
+    await page.getByText('1 contributed', {exact:true}).waitFor();
     art = { ...index, plots: [...index.plots, { ...index.plots[0], id: 'p014' }] };
-    await poll(() => document.querySelector('#placed-count').textContent === '4 placed');
+    await poll(() => document.querySelector('#lot-list li[data-id="p014"]').textContent.includes('Placed by ~ada'));
     assert.match(await page.locator('#lot-list li[data-id="p014"]').textContent(), /Placed by ~ada/);
     capture = fixture.activity[3];
     await poll(() => document.querySelector('#now-list').innerText.includes('Removed'));
-    assert.match(await page.locator('#placed-count').innerText(), /^3 /);
+    await page.getByText('0 contributed', {exact:true}).waitFor();
     assert.ok(routes.some((url) => url.searchParams.get('since') === fixture.activity[2].cursor));
     await page.evaluate(() => {
       Object.defineProperty(document, 'hidden', { configurable: true, value: true });

@@ -42,6 +42,7 @@ export async function readClaimBoard(fetcher = fetch) {
   if (board.project?.slug !== worldSlug || !Array.isArray(board.items) || board.items.length > 140)
     throw Error('Missing claim board');
   const rows = Object.create(null);
+  let contributed = 0, open = 0;
   for (const item of board.items) {
     if (!namedClaimUrl(item?.item_id)) continue;
     const tier = item.detail?.tier ?? ({ 1: 'starter', 2: 'standard', 3: 'standard',
@@ -53,8 +54,10 @@ export async function readClaimBoard(fetcher = fetch) {
       tier: ['starter', 'standard', 'showcase'].includes(tier) ? tier : null,
       minutes: Number.isInteger(minutes) && minutes > 0 && minutes <= 600 ? minutes : null,
     };
+    if (item.state === 'merged') contributed++;
+    if (rows[item.item_id].open) open++;
   }
-  return rows;
+  return { rows, contributed, open };
 }
 
 export async function readTimeline(fetcher = fetch) {

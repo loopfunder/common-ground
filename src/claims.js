@@ -4,3 +4,10 @@ export function namedClaimUrl(id) {
     ? 'https://loopfunder.com/help-build/common-ground?claim=' + id
     : null;
 }
+
+
+export function byline(handle) {
+  if (!handle || handle === 'unknown') return 'Builder unavailable';
+  if (handle === 'Loopfunder' || /^[~@]/.test(handle)) return handle;
+  return '@' + handle;
+}

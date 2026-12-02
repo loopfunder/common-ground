@@ -55,7 +55,11 @@ try {
     });
     await page.clock.install();
     await page.goto(base);
-    await page.getByText(index.plots.length + ' placed', {exact:true}).waitFor();
+    await page.getByText(items.filter(i => i.state === 'merged').length + ' contributed', {exact:true}).waitFor();
+    const intro = page.locator('.intro');
+    assert.match(await intro.innerText(), /choose an open plot/i);
+    assert.ok((await intro.locator('a').boundingBox()).y < 600);
+    assert.equal(await intro.locator('a').getAttribute('href'), claimHref.split('?')[0]);
     const map = page.locator('#world'), dialog = page.getByRole('dialog');
     const dismiss = async () => {
       await page.keyboard.press('Escape');

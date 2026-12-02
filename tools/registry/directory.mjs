@@ -1,4 +1,4 @@
-import { namedClaimUrl } from '../../src/claims.js';
+import { byline, namedClaimUrl } from '../../src/claims.js';
 
 // Always usable without script or canvas. Written by the same publication pass as the index.
 const escape = (value) =>
@@ -20,7 +20,7 @@ export function directory(index, districts) {
       '</a> · ' +
       escape(l.kind) +
       ' · ' +
-      (p ? escape(p.author) : 'Check availability') +
+      (p ? escape(byline(p.author)) : 'Check availability') +
       '</li>'
     );
   });

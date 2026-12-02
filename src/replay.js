@@ -1,4 +1,4 @@
-// Each step is a placement or withdrawal. Equal display intervals compress long gaps.
+// Each step is a placement; removed pieces never appear and a refill arrives as its own placement. Equal display intervals compress long gaps.
 export function makeReplay(index, timeline) {
   const published = new Map(index.plots.map((p) => [p.id, p]));
   const lots = new Set(index.lots.map((l) => l.id));
@@ -16,9 +16,8 @@ export function makeReplay(index, timeline) {
     }));
   const steps = [];
   for (const item of [...undated, ...items]) {
+    if (item.removed_at) continue;
     steps.push({ item, date: item.accepted_at, remove: false });
-    if (Number.isFinite(Date.parse(item.removed_at)))
-      steps.push({ item, date: item.removed_at, remove: true });
   }
   const former = new Set(items.filter((r) => r.removed_at).map((r) => r.item_id));
   // Undated seeds open the replay. A replacement with no known date belongs

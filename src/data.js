@@ -57,7 +57,7 @@ export async function readClaimBoard(fetcher = fetch) {
     if (item.state === 'merged') contributed++;
     if (rows[item.item_id].open) open++;
   }
-  return { rows, contributed, open };
+  return { rows, contributed, open, board };
 }
 
 export async function readTimeline(fetcher = fetch) {

@@ -44,7 +44,7 @@ export function mountPlayer({ getWorld, render, restore }) {
         ? 'Before the first placement'
         : 'Published order · dates unavailable';
     let caption = last
-      ? last.item.item_id + (last.remove ? ' removed' : ' placed by ' + last.item.handle)
+      ? last.item.item_id + ' placed by ' + last.item.handle
       : 'The empty world';
     if (value === replay.length) caption = replay.truncated ? 'Present day · partial history' : 'Present day';
     $('replay-event').textContent = caption;

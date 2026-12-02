@@ -114,6 +114,13 @@ h3 {
   color: #516052;
   font-size: clamp(14px, 1.12vw, 17px);
 }
+.intro .count-line {
+  margin-top: 8px;
+  color: #1d3d2e;
+  font-size: clamp(13px, 1vw, 15px);
+  font-variant-numeric: tabular-nums;
+}
+.intro .count-line:empty { display: none; }
 .join {
   display: flex;
   align-items: flex-end;

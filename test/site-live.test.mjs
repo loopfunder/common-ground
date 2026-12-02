@@ -74,20 +74,21 @@ test('unreachable desk drops expired live markers, backs off, keeps checking the
   assert.equal(state.live.get('p014').state, 'submitted');
 });
 
-test('replay can seek backwards, shows a historical footprint without archived art, and ends at the published world', async () => {
+test('replay can seek backwards, never shows a removed piece, and ends at the published world', async () => {
   const { makeReplay } = await import('../src/replay.js');
   assert.equal(typeof makeReplay, 'function');
   const replay = makeReplay(index, { ...fixture.timeline, items: fixture.timeline.items.toReversed() });
-  assert.equal(replay.length, 5);
+  assert.equal(replay.length, 3);
   assert.deepEqual(ids(replay.frame(0)), []);
   assert.deepEqual(ids(replay.frame(2)), ['p001', 'p002']);
-  assert.equal(replay.frame(4).footprints[0].item_id, 'p014');
-  assert.equal(replay.frame(4).count, 4);
-  assert.equal(replay.frame(4).date, fixture.timeline.items[3].accepted_at);
-  assert.deepEqual(replay.frame(5).plots, index.plots);
-  assert.equal(replay.frame(5).footprints.length, 0);
+  for (let i = 0; i <= replay.length; i++) {
+    assert.ok(!replay.frame(i).footprints.some((f) => f.item_id === 'p014'));
+    assert.ok(!replay.frame(i).last?.remove);
+  }
+  assert.deepEqual(replay.frame(3).plots, index.plots);
+  assert.equal(replay.frame(3).footprints.length, 0);
   assert.deepEqual(ids(replay.frame(1)), ['p001']);
-  assert.ok(replay.duration <= 1250);
+  assert.ok(replay.duration <= 750);
   const fallback = makeReplay(index, null);
   assert.deepEqual(fallback.frame(fallback.length).plots, index.plots);
   assert.equal(fallback.frame(2).date, null);
@@ -155,13 +156,14 @@ test('a missing all-project board still displays the piece title and district su
   assert.equal(data.arrivals(ds)[0].title, 'Birch at dusk');
 });
 
-test('an undated replacement follows the withdrawal of its previous occupant', async () => {
+test('an undated refill arrives as a normal placement after the recorded history, without its removed predecessor', async () => {
   const { makeReplay } = await import('../src/replay.js');
   const replay = makeReplay(published, fixture.timeline);
-  assert.equal(replay.frame(5).count, 3);
-  assert.equal(replay.frame(5).last.remove, true);
-  assert.equal(replay.frame(6).last.item.item_id, 'p014');
-  assert.equal(replay.frame(6).date, null);
+  assert.equal(replay.length, 4);
+  assert.equal(replay.frame(3).count, 3);
+  assert.equal(replay.frame(4).last.item.item_id, 'p014');
+  assert.equal(replay.frame(4).last.item.handle, published.plots.at(-1).author);
+  assert.equal(replay.frame(4).date, null);
 });
 
 test('replay uses the historical placement credit and the current published credit at present day', async () => {
@@ -191,7 +193,7 @@ test('a capped timeline stays within forty seconds and reconciles seeds missing 
   const items = Array.from({ length: 5000 }, (_, i) => ({
     ...fixture.timeline.items[3],
     accepted_at: new Date(Date.UTC(2025, 0, 1) + 2000 * i).toISOString(),
-    removed_at: new Date(Date.UTC(2025, 0, 1) + 2000 * i + 1000).toISOString(),
+    removed_at: null,
   }));
   const replay = makeReplay(index, { items, truncated: true });
   assert.equal(replay.truncated, true);

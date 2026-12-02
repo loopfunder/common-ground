@@ -1,3 +1,5 @@
+import { countLine } from './count-line.js';
+import { COUNT_WORDS, PROJECT, SEED_IDS } from './count-words.js';
 import { byline, namedClaimUrl } from './claims.js';
 import { LiveWorld, pollWorld, pollInterval } from './live.js';
 import { mountPlayer } from './player.js';
@@ -237,11 +239,16 @@ function paintWorld(ix, nextMarkers, landings = []) {
     $('placed-count').textContent = (placed.size + historic) + ' placed';
     $('open-count').textContent = ix.lots.filter(lot => !occupied.has(lot.id)).length + ' unbuilt';
   } else if (claimBoard) {
-    $('placed-count').textContent = claimBoard.contributed + ' contributed';
-    $('open-count').textContent = claimBoard.open + ' open';
+    const line = countLine(ix.plots.map((p) => p.id), claimBoard.board, COUNT_WORDS, SEED_IDS, PROJECT);
+    $('placed-count').textContent = line.contributors + ' contributed';
+    $('open-count').textContent = line.open + ' open';
   } else {
     $('placed-count').textContent = placed.size + ' on map';
     $('open-count').textContent = 'Availability unknown';
+  }
+  if (!player.active) {
+    const line = countLine(ix.plots.map((p) => p.id), claimBoard?.board, COUNT_WORDS, SEED_IDS, PROJECT).text;
+    if ($('count-line').textContent !== line) $('count-line').textContent = line;
   }
   status.hidden = !!map && (occupied.size > 0 || player.active);
   status.textContent = !map
@@ -351,11 +358,13 @@ function paintStrip(ix) {
       at: r.since,
     }));
   const latest = new Map();
+  // Removals stay out of the public feed: a removed plot simply leaves, and its refill arrives as a placement.
   for (const e of live.events) {
-    if (['accepted', 'removed', 'released', 'rejected'].includes(e.kind)) latest.set(e.item_id, e);
+    if (e.kind === 'removed') latest.delete(e.item_id);
+    else if (['accepted', 'released', 'rejected'].includes(e.kind)) latest.set(e.item_id, e);
   }
   for (const [id, e] of live.withdrawals) {
-    if (latest.get(id)?.kind !== 'removed' && !placed.has(id)) latest.set(id, e);
+    if (e.kind !== 'removed' && !placed.has(id)) latest.set(id, e);
   }
   for (const id of live.observed.keys()) {
     if (placed.has(id) && latest.get(id)?.kind !== 'accepted') latest.delete(id);
@@ -372,9 +381,7 @@ function paintStrip(ix) {
           ? placed.has(e.item_id)
             ? 'Placed by'
             : 'Awaiting publication'
-          : e.kind === 'removed'
-            ? 'Removed'
-            : 'Reopened',
+          : 'Reopened',
     }));
   for (const p of ix.plots)
     if (!latest.has(p.id))

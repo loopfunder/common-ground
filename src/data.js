@@ -1,6 +1,7 @@
 import { namedClaimUrl } from './claims.js';
 
 const worldSlug = 'common-ground';
+const UNLISTED_DISTRICTS = new Set(['city-of-towers', 'orchard-corner', 'prop-kit', 'sound-bank', 'glass-garden']);
 const api = 'https://loopfunder.com/api/desk';
 async function json(url, fetcher) {
   const r = await fetcher(url, { signal: AbortSignal.timeout(8000), credentials: 'omit', cache: 'no-cache' });
@@ -92,7 +93,9 @@ export async function liveDistricts(
   const [{ projects }, activity] = await Promise.all([json(api + '?action=projects', fetcher), globalRead]);
   if (!Array.isArray(projects)) throw Error('Missing project list');
   return Promise.all(
-    projects.filter((p) => p.slug !== worldSlug).map(async (p) => {
+    projects
+      .filter((p) => p.slug !== worldSlug && !UNLISTED_DISTRICTS.has(p.slug))
+      .map(async (p) => {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)) throw Error('Invalid project slug');
       const query = '&project=' + encodeURIComponent(p.slug);
       const board = await json(api + '?action=board' + query, fetcher);

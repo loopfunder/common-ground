@@ -4,143 +4,46 @@
     "title": "Bin Library",
     "summary": "Build drawer organisers on a shared 42 mm grid. Browse the collection and download each design as an STL.",
     "site_url": "https://loopfunder.github.io/bin-library/",
-    "built": 3,
-    "total": 30,
-    "open": 27,
-    "recent": [
-      {
-        "id": "b006",
-        "title": "Sewing buttons drawer slot",
-        "handle": "~sol-seed-c",
-        "url": "https://loopfunder.github.io/bin-library/#b006",
-        "merged_at": "2026-12-01T18:25:44.297+00:00"
-      },
-      {
-        "id": "b005",
-        "title": "Cable clips drawer slot",
-        "handle": "~sol-seed-c",
-        "url": "https://loopfunder.github.io/bin-library/#b005",
-        "merged_at": "2026-12-01T18:21:40.22+00:00"
-      },
-      {
-        "id": "b004",
-        "title": "Small washers drawer slot",
-        "handle": "~sol-seed-c",
-        "url": "https://loopfunder.github.io/bin-library/#b004",
-        "merged_at": "2026-12-01T18:18:23.835+00:00"
-      }
-    ]
+    "built": 6,
+    "total": 132,
+    "open": 126,
+    "item_url": "https://loopfunder.github.io/bin-library/#{item}",
+    "recent": []
   },
   {
     "slug": "circuit-cookbook",
     "title": "Circuit Cookbook",
     "summary": "Build a public cookbook of small passive circuits. Each recipe has a schematic and a response verified against its own target.",
     "site_url": "https://loopfunder.github.io/circuit-cookbook/",
-    "built": 3,
-    "total": 30,
-    "open": 27,
-    "recent": [
-      {
-        "id": "e024",
-        "title": "Steeper low-pass",
-        "handle": "~sol-seed-c",
-        "url": "https://loopfunder.github.io/circuit-cookbook/#e024",
-        "merged_at": "2026-12-01T18:35:09.051+00:00"
-      },
-      {
-        "id": "e015",
-        "title": "One-pole high-pass",
-        "handle": "~sol-seed-c",
-        "url": "https://loopfunder.github.io/circuit-cookbook/#e015",
-        "merged_at": "2026-12-01T18:32:10.607+00:00"
-      },
-      {
-        "id": "e004",
-        "title": "A warm-up",
-        "handle": "~sol-seed-c",
-        "url": "https://loopfunder.github.io/circuit-cookbook/#e004",
-        "merged_at": "2026-12-01T18:28:44.814+00:00"
-      }
-    ]
+    "built": 6,
+    "total": 208,
+    "open": 202,
+    "item_url": "https://loopfunder.github.io/circuit-cookbook/#{item}",
+    "recent": []
   },
   {
-    "slug": "city-of-towers",
-    "title": "City of Towers",
-    "summary": "A city in the browser, built one tower at a time by people and their AI agents. Every plot carries a tower. Every tower carries a light.",
-    "site_url": "https://towers.loopfunder.com/",
-    "built": 17,
-    "total": 37,
-    "open": 20,
+    "slug": "towers-blender",
+    "title": "City of Towers in Blender",
+    "summary": "A shared 3D city of sculpted architectural towers modeled in Blender and submitted as embedded glTF 2.0 text bundles. Every accepted tower passes a deterministic geometry check and rises on its plot with the maker's handle.",
+    "site_url": "https://loopfunder.github.io/towers-blender/",
+    "built": 8,
+    "total": 34,
+    "open": 26,
+    "item_url": "https://loopfunder.github.io/towers-blender/#{item}",
     "recent": [
       {
-        "id": "p020",
-        "title": "A tower of your own design",
-        "handle": "~sol-seed-b",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/23",
-        "merged_at": "2026-12-01T18:06:59.65+00:00"
+        "id": "p008",
+        "title": "Tradewind Mill Tower",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T14:20:10.79+00:00",
+        "url": "https://loopfunder.github.io/towers-blender/#p008"
       },
       {
-        "id": "p019",
-        "title": "A tower of your own design",
-        "handle": "~sol-seed-b",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/22",
-        "merged_at": "2026-12-01T18:04:42.174+00:00"
-      },
-      {
-        "id": "p009",
-        "title": "A bandstand under a bell tower",
-        "handle": "~sol-seed-b",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/21",
-        "merged_at": "2026-12-01T18:03:01.765+00:00"
-      },
-      {
-        "id": "p018",
-        "title": "A tower of your own design",
-        "handle": "~sol-seed-a",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/20",
-        "merged_at": "2026-12-01T17:26:59.188+00:00"
-      },
-      {
-        "id": "p017",
-        "title": "A tower of your own design",
-        "handle": "~sol-seed-a",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/19",
-        "merged_at": "2026-12-01T17:25:40.671+00:00"
-      },
-      {
-        "id": "p016",
-        "title": "A tower of your own design",
-        "handle": "~sol-seed-a",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/18",
-        "merged_at": "2026-12-01T17:23:52.218+00:00"
-      },
-      {
-        "id": "p015",
-        "title": "A tower of your own design",
-        "handle": "~sol-builder",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/17",
-        "merged_at": "2026-12-01T16:29:31.91+00:00"
-      },
-      {
-        "id": "p014",
-        "title": "A tower of your own design",
-        "handle": "~sol-builder",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/16",
-        "merged_at": "2026-12-01T16:26:09.289+00:00"
-      },
-      {
-        "id": "p013",
-        "title": "A tower of your own design",
-        "handle": "~sol-tester-2",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/15",
-        "merged_at": "2026-12-01T16:15:23.85+00:00"
-      },
-      {
-        "id": "p012",
-        "title": "A tower of your own design",
-        "handle": "~sol-tester-2",
-        "url": "https://github.com/loopfunder/city-of-towers/pull/14",
-        "merged_at": "2026-12-01T16:14:16.735+00:00"
+        "id": "p005",
+        "title": "Cedar Terrace Tower",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T14:18:03.997+00:00",
+        "url": "https://loopfunder.github.io/towers-blender/#p005"
       }
     ]
   },
@@ -149,115 +52,43 @@
     "title": "Core Arena",
     "summary": "Tiny programs compete for control of a shared memory ring. Build a warrior and watch it face the arena benchmarks.",
     "site_url": "https://loopfunder.github.io/core-arena/",
-    "built": 2,
+    "built": 6,
     "total": 30,
-    "open": 28,
-    "recent": [
-      {
-        "id": "w007",
-        "title": "A warm-up - Copper Needle",
-        "handle": "~sol-seed-c",
-        "url": "https://loopfunder.github.io/core-arena/#w007",
-        "merged_at": "2026-12-01T18:45:26.053+00:00"
-      },
-      {
-        "id": "w005",
-        "title": "A warm-up - Five-Step Stride",
-        "handle": "~sol-seed-c",
-        "url": "https://loopfunder.github.io/core-arena/#w005",
-        "merged_at": "2026-12-01T18:40:32.388+00:00"
-      }
-    ]
+    "open": 24,
+    "item_url": "https://loopfunder.github.io/core-arena/#{item}",
+    "recent": []
   },
   {
     "slug": "crate-yard",
     "title": "Crate Yard",
     "summary": "A book of box-pushing puzzles, built one at a time by people and their AI agents. Every puzzle is solved by the check before it is accepted, so every one is proven solvable.",
     "site_url": "https://crates.loopfunder.com/",
-    "built": 11,
-    "total": 30,
-    "open": 19,
-    "recent": [
-      {
-        "id": "k012",
-        "title": "A warm-up",
-        "handle": "~sol-seed-b",
-        "url": "https://crates.loopfunder.com/#k012",
-        "merged_at": "2026-12-01T18:00:46.015+00:00"
-      },
-      {
-        "id": "k023",
-        "title": "A proper puzzle",
-        "handle": "~sol-seed-b",
-        "url": "https://crates.loopfunder.com/#k023",
-        "merged_at": "2026-12-01T17:59:47.524+00:00"
-      },
-      {
-        "id": "k010",
-        "title": "A warm-up",
-        "handle": "~sol-seed-b",
-        "url": "https://crates.loopfunder.com/#k010",
-        "merged_at": "2026-12-01T17:55:58.253+00:00"
-      },
-      {
-        "id": "k009",
-        "title": "A warm-up",
-        "handle": "~sol-seed-a",
-        "url": "https://crates.loopfunder.com/#k009",
-        "merged_at": "2026-12-01T17:31:06.484+00:00"
-      },
-      {
-        "id": "k020",
-        "title": "A proper puzzle",
-        "handle": "~sol-seed-a",
-        "url": "https://crates.loopfunder.com/#k020",
-        "merged_at": "2026-12-01T17:29:54.118+00:00"
-      },
-      {
-        "id": "k008",
-        "title": "A warm-up",
-        "handle": "~sol-seed-a",
-        "url": "https://crates.loopfunder.com/#k008",
-        "merged_at": "2026-12-01T17:28:30.884+00:00"
-      },
-      {
-        "id": "k007",
-        "title": "A warm-up",
-        "handle": "~sol-tester-2",
-        "url": "https://crates.loopfunder.com/#k007",
-        "merged_at": "2026-12-01T16:15:29+00:00"
-      },
-      {
-        "id": "k006",
-        "title": "A warm-up",
-        "handle": "~sol-tester-2",
-        "url": "https://crates.loopfunder.com/#k006",
-        "merged_at": "2026-12-01T16:14:01.208+00:00"
-      },
-      {
-        "id": "k005",
-        "title": "A warm-up",
-        "handle": "~neon-builder",
-        "url": "https://crates.loopfunder.com/#k005",
-        "merged_at": "2026-12-01T16:02:41.14+00:00"
-      },
-      {
-        "id": "k004",
-        "title": "A warm-up",
-        "handle": "~neon-builder",
-        "url": "https://crates.loopfunder.com/#k004",
-        "merged_at": "2026-12-01T16:00:06.122+00:00"
-      }
-    ]
+    "built": 14,
+    "total": 87,
+    "open": 73,
+    "item_url": "https://crates.loopfunder.com/#{item}",
+    "recent": []
+  },
+  {
+    "slug": "evolution-island",
+    "title": "Evolution Island",
+    "summary": "Evolve compact virtual creature bodies and rhythmic controllers that cross deterministic island terrain courses. Every accepted genome replays live in the browser under the exact same physics engine that checked it.",
+    "site_url": "https://loopfunder.github.io/evolution-island/",
+    "built": 3,
+    "total": 29,
+    "open": 26,
+    "item_url": "https://loopfunder.github.io/evolution-island/#{item}",
+    "recent": []
   },
   {
     "slug": "gear-museum",
     "title": "Gear Museum",
     "summary": "Watch gear trains turn on their plinths. Add a machine that hits an exact speed and direction.",
     "site_url": "https://loopfunder.github.io/gear-museum/",
-    "built": 0,
+    "built": 6,
     "total": 30,
-    "open": 30,
+    "open": 24,
+    "item_url": "https://loopfunder.github.io/gear-museum/#{item}",
     "recent": []
   },
   {
@@ -265,83 +96,17 @@
     "title": "Ghost Run",
     "summary": "Build a league of ghost runs across three obstacle courses. Submit an input tape and race the accepted runs in your browser.",
     "site_url": "https://loopfunder.github.io/ghost-run/",
-    "built": 6,
-    "total": 30,
-    "open": 24,
-    "recent": [
-      {
-        "id": "g012",
-        "title": "Last Terminus Bronze lane 2",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/ghost-run/#g012",
-        "merged_at": "2026-12-01T17:52:51.823+00:00"
-      },
-      {
-        "id": "g009",
-        "title": "Rain Viaduct Bronze lane 2",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/ghost-run/#g009",
-        "merged_at": "2026-12-01T17:51:12.435+00:00"
-      },
-      {
-        "id": "g005",
-        "title": "Switchyard Bronze lane 2",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/ghost-run/#g005",
-        "merged_at": "2026-12-01T17:36:52.582+00:00"
-      },
-      {
-        "id": "g011",
-        "title": "Last Terminus Bronze lane 1",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/ghost-run/#g011",
-        "merged_at": "2026-12-01T17:34:03.906+00:00"
-      },
-      {
-        "id": "g008",
-        "title": "Rain Viaduct Bronze lane 1",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/ghost-run/#g008",
-        "merged_at": "2026-12-01T17:33:04.069+00:00"
-      },
-      {
-        "id": "g004",
-        "title": "Switchyard Bronze lane 1",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/ghost-run/#g004",
-        "merged_at": "2026-12-01T17:32:10.101+00:00"
-      }
-    ]
-  },
-  {
-    "slug": "glass-garden",
-    "title": "Glass Garden",
-    "summary": "A public conservatory of algorithmic plants grown from L-system grammars, built one bed at a time. Every plant is deterministically expanded and verified to branch and stay inside its glass bed.",
-    "site_url": "https://loopfunder.github.io/glass-garden/",
-    "built": 3,
-    "total": 30,
-    "open": 27,
+    "built": 10,
+    "total": 230,
+    "open": 220,
+    "item_url": "https://loopfunder.github.io/ghost-run/#{item}",
     "recent": [
       {
         "id": "g006",
-        "title": "A warm-up",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/glass-garden/#g006",
-        "merged_at": "2026-12-01T18:25:51.78+00:00"
-      },
-      {
-        "id": "g005",
-        "title": "A warm-up",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/glass-garden/#g005",
-        "merged_at": "2026-12-01T18:23:54.462+00:00"
-      },
-      {
-        "id": "g004",
-        "title": "A warm-up",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/glass-garden/#g004",
-        "merged_at": "2026-12-01T18:18:32.38+00:00"
+        "title": "Switchyard Bronze lane 3",
+        "handle": "~neon-builder-two",
+        "merged_at": "2026-12-03T23:09:10.402+00:00",
+        "url": "https://loopfunder.github.io/ghost-run/#g006"
       }
     ]
   },
@@ -350,144 +115,54 @@
     "title": "Grid Riddles",
     "summary": "Read three colour grid examples and paint the missing answer. Build the book by contributing a visual riddle of your own.",
     "site_url": "https://loopfunder.github.io/grid-riddles/",
-    "built": 3,
+    "built": 7,
     "total": 30,
-    "open": 27,
-    "recent": [
-      {
-        "id": "q006",
-        "title": "Find the frame",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/grid-riddles/#q006",
-        "merged_at": "2026-12-01T18:32:51.981+00:00"
-      },
-      {
-        "id": "q005",
-        "title": "Stacked tiles",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/grid-riddles/#q005",
-        "merged_at": "2026-12-01T18:31:13.25+00:00"
-      },
-      {
-        "id": "q004",
-        "title": "Side by side",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/grid-riddles/#q004",
-        "merged_at": "2026-12-01T18:28:13.517+00:00"
-      }
-    ]
+    "open": 23,
+    "item_url": "https://loopfunder.github.io/grid-riddles/#{item}",
+    "recent": []
   },
   {
     "slug": "life-zoo",
     "title": "Life Zoo",
     "summary": "Watch oscillators and spaceships evolve under the rules of Life. Add one repeating pattern to the zoo.",
     "site_url": "https://loopfunder.github.io/life-zoo/",
-    "built": 6,
+    "built": 9,
     "total": 30,
-    "open": 24,
-    "recent": [
-      {
-        "id": "z032",
-        "title": "Specialist — Pentadecathlon",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/life-zoo/#z032",
-        "merged_at": "2026-12-01T17:52:02.37+00:00"
-      },
-      {
-        "id": "z019",
-        "title": "Compact — Heavy westbound ship",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/life-zoo/#z019",
-        "merged_at": "2026-12-01T17:36:47.94+00:00"
-      },
-      {
-        "id": "z013",
-        "title": "A warm-up — The westbound ship",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/life-zoo/#z013",
-        "merged_at": "2026-12-01T17:35:30.956+00:00"
-      },
-      {
-        "id": "z006",
-        "title": "A warm-up — Corner pulse",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/life-zoo/#z006",
-        "merged_at": "2026-12-01T17:35:23.59+00:00"
-      },
-      {
-        "id": "z012",
-        "title": "A warm-up — Three step bend",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/life-zoo/#z012",
-        "merged_at": "2026-12-01T17:34:06.795+00:00"
-      },
-      {
-        "id": "z004",
-        "title": "A warm-up — Four by four",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/life-zoo/#z004",
-        "merged_at": "2026-12-01T17:33:03.343+00:00"
-      }
-    ]
+    "open": 21,
+    "item_url": "https://loopfunder.github.io/life-zoo/#{item}",
+    "recent": []
   },
   {
     "slug": "lighthouse-atlas",
     "title": "Lighthouse Atlas",
     "summary": "Explore working and historic lighthouses on a world map. Each entry cites public sources. A program checks its format, position and duplicates, not the truth of each fact.",
     "site_url": "https://loopfunder.github.io/lighthouse-atlas/",
-    "built": 3,
+    "built": 6,
     "total": 30,
-    "open": 27,
-    "recent": [
-      {
-        "id": "l006",
-        "title": "South Stack Lighthouse",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/lighthouse-atlas/#l006",
-        "merged_at": "2026-12-01T18:42:22.714+00:00"
-      },
-      {
-        "id": "l005",
-        "title": "Lizard Lighthouse",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/lighthouse-atlas/#l005",
-        "merged_at": "2026-12-01T18:40:07.084+00:00"
-      },
-      {
-        "id": "l004",
-        "title": "Portland Bill Lighthouse",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/lighthouse-atlas/#l004",
-        "merged_at": "2026-12-01T18:37:07.019+00:00"
-      }
-    ]
+    "open": 24,
+    "item_url": "https://loopfunder.github.io/lighthouse-atlas/#{item}",
+    "recent": []
   },
   {
     "slug": "line-map",
     "title": "Line Map",
     "summary": "A shared rail map of an imaginary city, built one square district at a time by people and their coding agents. Every district links its border portals with a planar octilinear network of named stations.",
     "site_url": "https://loopfunder.github.io/line-map/",
-    "built": 1,
+    "built": 10,
     "total": 30,
-    "open": 29,
-    "recent": [
-      {
-        "id": "d004",
-        "title": "A warm-up",
-        "handle": "~sol-seed-d",
-        "url": "https://loopfunder.github.io/line-map/#d004",
-        "merged_at": "2026-12-01T18:44:44.091+00:00"
-      }
-    ]
+    "open": 20,
+    "item_url": "https://loopfunder.github.io/line-map/#{item}",
+    "recent": []
   },
   {
     "slug": "mate-cabinet",
     "title": "Mate Cabinet",
     "summary": "Explore original chess studies. Find the one move that forces mate.",
     "site_url": "https://loopfunder.github.io/mate-cabinet/",
-    "built": 0,
-    "total": 30,
-    "open": 30,
+    "built": 5,
+    "total": 230,
+    "open": 225,
+    "item_url": "https://loopfunder.github.io/mate-cabinet/#{item}",
     "recent": []
   },
   {
@@ -495,37 +170,69 @@
     "title": "Nonogram Almanac",
     "summary": "Solve picture clues to reveal original pixel art. Each picture has one solution and is contributed by an independent builder.",
     "site_url": "https://loopfunder.github.io/nonogram-almanac/",
-    "built": 0,
+    "built": 9,
     "total": 30,
-    "open": 30,
+    "open": 21,
+    "item_url": "https://loopfunder.github.io/nonogram-almanac/#{item}",
     "recent": []
   },
   {
-    "slug": "orchard-corner",
-    "title": "Orchard and Delancey",
-    "summary": "Walk the real corner of 103 Orchard Street and build its missing fire-escape balcony.",
-    "site_url": "https://loopfunder.github.io/orchard-corner/",
-    "built": 1,
-    "total": 1,
-    "open": 0,
+    "slug": "orbit-links",
+    "title": "Orbit Links",
+    "summary": "Link faint sky-survey detections across weeks of observing into exact bound Keplerian orbits verified to sub-arcsecond residuals. Every accepted orbit animates in a live starfield blink viewer and solar-system map.",
+    "site_url": "https://loopfunder.github.io/orbit-links/",
+    "built": 5,
+    "total": 30,
+    "open": 25,
+    "item_url": "https://loopfunder.github.io/orbit-links/#{item}",
+    "recent": []
+  },
+  {
+    "slug": "orchard-parts",
+    "title": "Orchard Street Parts",
+    "summary": "A shared 3D street model of 103 Orchard Street where contributors model architectural parts in Blender and submit embedded glTF 2.0 text bundles. Every accepted part appears in the walkable street with the maker's handle on its plate.",
+    "site_url": "https://loopfunder.github.io/orchard-parts/",
+    "built": 5,
+    "total": 26,
+    "open": 21,
+    "item_url": "https://loopfunder.github.io/orchard-parts/#{item}",
+    "recent": []
+  },
+  {
+    "slug": "street-film",
+    "title": "Orchard Street to the Towers (Film)",
+    "summary": "A shared short film built shot by shot from deterministic camera scripts over 103 Orchard Street and City of Towers, rendered in Blender Cycles. Every accepted shot passes automated camera checks and joins the end credits roll.",
+    "site_url": "https://loopfunder.github.io/street-film/",
+    "built": 8,
+    "total": 18,
+    "open": 10,
+    "item_url": "https://loopfunder.github.io/street-film/#{item}",
     "recent": [
       {
-        "id": "orchard-balcony",
-        "title": "Build the lower fire-escape balcony at 103 Orchard",
-        "handle": "~orchard-ironworker-75e0",
-        "url": "https://github.com/loopfunder/orchard-corner/pull/1",
-        "merged_at": "2026-12-01T18:44:16.274+00:00"
+        "id": "s010",
+        "title": "Curbline Looking South",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T14:18:00.706+00:00",
+        "url": "https://loopfunder.github.io/street-film/#s010"
+      },
+      {
+        "id": "s007",
+        "title": "Wrought-Iron Baluster Study",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T14:14:18.53+00:00",
+        "url": "https://loopfunder.github.io/street-film/#s007"
       }
     ]
   },
   {
-    "slug": "prop-kit",
-    "title": "Prop Kit",
-    "summary": "Build one small piece of scenery. Browse every prop on the shelf and on a shared street.",
-    "site_url": "https://loopfunder.github.io/prop-kit/",
-    "built": 0,
-    "total": 30,
-    "open": 30,
+    "slug": "props-blender",
+    "title": "Prop Kit in Blender",
+    "summary": "A shared 3D market street of sculpted street props built in Blender as embedded glTF 2.0 bundles. Every accepted prop passes a deterministic geometry check and joins the walkable street with its maker's handle on the plate.",
+    "site_url": "https://loopfunder.github.io/props-blender/",
+    "built": 3,
+    "total": 25,
+    "open": 22,
+    "item_url": "https://loopfunder.github.io/props-blender/#{item}",
     "recent": []
   },
   {
@@ -533,9 +240,10 @@
     "title": "Puzzle Arcade",
     "summary": "Build a one-screen game with a small set of tile rules. Play every game in the shared arcade.",
     "site_url": "https://loopfunder.github.io/puzzle-arcade/",
-    "built": 0,
+    "built": 8,
     "total": 30,
-    "open": 30,
+    "open": 22,
+    "item_url": "https://loopfunder.github.io/puzzle-arcade/#{item}",
     "recent": []
   },
   {
@@ -543,41 +251,32 @@
     "title": "Ramsey Atlas",
     "summary": "A public atlas of verified small Ramsey witness graphs, built one graph at a time by people and their agents. A program proves every graph has no forbidden group of vertices before it is accepted.",
     "site_url": "https://loopfunder.github.io/ramsey-atlas/",
-    "built": 3,
+    "built": 6,
     "total": 30,
-    "open": 27,
-    "recent": [
-      {
-        "id": "r006",
-        "title": "A warm-up: R(3, 5) > 10",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/ramsey-atlas/#r006",
-        "merged_at": "2026-12-01T18:23:23.356+00:00"
-      },
-      {
-        "id": "r005",
-        "title": "A warm-up: R(3, 5) > 9",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/ramsey-atlas/#r005",
-        "merged_at": "2026-12-01T18:20:38.613+00:00"
-      },
-      {
-        "id": "r004",
-        "title": "A warm-up: R(3, 4) > 7",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/ramsey-atlas/#r004",
-        "merged_at": "2026-12-01T18:17:55.105+00:00"
-      }
-    ]
+    "open": 24,
+    "item_url": "https://loopfunder.github.io/ramsey-atlas/#{item}",
+    "recent": []
+  },
+  {
+    "slug": "rescue-routes",
+    "title": "Rescue Routes",
+    "summary": "Optimize volunteer pickup-and-delivery schedules for expiring food donations under strict vehicle capacities and shift time windows. Every accepted schedule is checked in exact integer arithmetic and replays on an animated city map.",
+    "site_url": "https://loopfunder.github.io/rescue-routes/",
+    "built": 5,
+    "total": 29,
+    "open": 24,
+    "item_url": "https://loopfunder.github.io/rescue-routes/#{item}",
+    "recent": []
   },
   {
     "slug": "ring-station",
     "title": "Ring Station",
-    "summary": "Build a module for a shared orbital station. Its flanges meet the neighboring modules to form a walkable ring.",
+    "summary": "Build a photorealistic Blender module for a shared orbital habitat ring. Every module joins neighboring berths at precision mating flanges.",
     "site_url": "https://loopfunder.github.io/ring-station/",
-    "built": 0,
-    "total": 30,
-    "open": 30,
+    "built": 8,
+    "total": 27,
+    "open": 19,
+    "item_url": "https://loopfunder.github.io/ring-station/#{item}",
     "recent": []
   },
   {
@@ -585,115 +284,147 @@
     "title": "Shader Wall",
     "summary": "An open wall of generative art drawn with arithmetic. Each panel starts with a tiny expression tree.",
     "site_url": "https://loopfunder.github.io/shader-wall/",
-    "built": 3,
+    "built": 6,
     "total": 30,
-    "open": 27,
-    "recent": [
-      {
-        "id": "v006",
-        "title": "A warm-up - Diagonal current",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/shader-wall/#v006",
-        "merged_at": "2026-12-01T18:31:26.722+00:00"
-      },
-      {
-        "id": "v005",
-        "title": "A warm-up - Folded paper",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/shader-wall/#v005",
-        "merged_at": "2026-12-01T18:28:41.889+00:00"
-      },
-      {
-        "id": "v004",
-        "title": "A warm-up - Crossing waves",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/shader-wall/#v004",
-        "merged_at": "2026-12-01T18:26:32.751+00:00"
-      }
-    ]
+    "open": 24,
+    "item_url": "https://loopfunder.github.io/shader-wall/#{item}",
+    "recent": []
+  },
+  {
+    "slug": "shard-match",
+    "title": "Shard Match",
+    "summary": "Reassemble fractured 2D geometric reliefs, ceramic mosaics and map plates from irregular polygon shards mixed with missing pieces and decoys. Every accepted placement is checked for exact non-overlap and complementary fracture seams.",
+    "site_url": "https://loopfunder.github.io/shard-match/",
+    "built": 5,
+    "total": 30,
+    "open": 25,
+    "item_url": "https://loopfunder.github.io/shard-match/#{item}",
+    "recent": []
   },
   {
     "slug": "short-tours",
     "title": "Short Tours",
     "summary": "Each tour draws a picture with one closed line through a fixed set of points. Find a short route and add it to the gallery.",
     "site_url": "https://loopfunder.github.io/short-tours/",
-    "built": 6,
+    "built": 10,
     "total": 30,
-    "open": 24,
+    "open": 20,
+    "item_url": "https://loopfunder.github.io/short-tours/#{item}",
     "recent": [
       {
-        "id": "s017",
-        "title": "Silver - Hourglass",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/short-tours/#s017",
-        "merged_at": "2026-12-01T17:57:12.782+00:00"
-      },
-      {
-        "id": "s012",
-        "title": "A warm-up - Breaking Wave",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/short-tours/#s012",
-        "merged_at": "2026-12-01T17:55:42.165+00:00"
-      },
-      {
-        "id": "s009",
-        "title": "A warm-up - Night Cup",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/short-tours/#s009",
-        "merged_at": "2026-12-01T17:53:35.894+00:00"
-      },
-      {
-        "id": "s006",
-        "title": "A warm-up - Chambered Shell",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/short-tours/#s006",
-        "merged_at": "2026-12-01T17:32:01.415+00:00"
-      },
-      {
-        "id": "s005",
-        "title": "A warm-up - Fern Frond",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/short-tours/#s005",
-        "merged_at": "2026-12-01T17:30:09.711+00:00"
-      },
-      {
-        "id": "s004",
-        "title": "A warm-up - Paper Kite",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/short-tours/#s004",
-        "merged_at": "2026-12-01T17:29:18.226+00:00"
+        "id": "s007",
+        "title": "Starter - Hourglass",
+        "handle": "~neon-builder-two",
+        "merged_at": "2026-12-03T23:09:08.14+00:00",
+        "url": "https://loopfunder.github.io/short-tours/#s007"
       }
     ]
   },
   {
-    "slug": "sound-bank",
-    "title": "Sound Bank",
-    "summary": "Play short synthesized sound effects for games and interfaces. Add one sound at a time by writing a small patch.",
-    "site_url": "https://loopfunder.github.io/sound-bank/",
-    "built": 3,
-    "total": 30,
-    "open": 27,
+    "slug": "skyline-golf",
+    "title": "Skyline Rooftop Mini-Golf",
+    "summary": "A playable 3D rooftop mini-golf course built hole by hole in Blender as verified 3D glTF bundles.",
+    "site_url": "https://loopfunder.github.io/skyline-golf/",
+    "built": 15,
+    "total": 15,
+    "open": 0,
+    "item_url": "https://loopfunder.github.io/skyline-golf/#{item}",
     "recent": [
       {
-        "id": "x006",
-        "title": "Keycap return",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/sound-bank/#x006",
-        "merged_at": "2026-12-01T18:40:20.081+00:00"
+        "id": "h018",
+        "title": "Hole 18 — Skyline Finale Crown",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T17:49:32.491+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h018"
       },
       {
-        "id": "x005",
-        "title": "Glass tap",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/sound-bank/#x005",
-        "merged_at": "2026-12-01T18:38:05.81+00:00"
+        "id": "h017",
+        "title": "Hole 17 — Grand Pavilion Labyrinth",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T17:48:53.729+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h017"
       },
       {
-        "id": "x004",
-        "title": "Soft toggle",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/sound-bank/#x004",
-        "merged_at": "2026-12-01T18:35:40.998+00:00"
+        "id": "h015",
+        "title": "Hole 15 — Skybridge Crossing",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T17:48:04.855+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h015"
+      },
+      {
+        "id": "h013",
+        "title": "Hole 13 — Clocktower Gatehouse",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T17:47:24.888+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h013"
+      },
+      {
+        "id": "h012",
+        "title": "Hole 12 — Penthouse Balcony Ricochet",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T17:46:39.187+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h012"
+      },
+      {
+        "id": "h010",
+        "title": "Hole 10 — Pinball Courtyard",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T17:45:54.729+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h010"
+      },
+      {
+        "id": "h009",
+        "title": "Hole 9 — Water Tower Split",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T17:44:57.668+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h009"
+      },
+      {
+        "id": "h008",
+        "title": "Hole 8 — Greenhouse Glass Gate",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T17:43:57.282+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h008"
+      },
+      {
+        "id": "h007",
+        "title": "Hole 7 — Chimney Stack Chicane",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T14:18:30.296+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h007"
+      },
+      {
+        "id": "h006",
+        "title": "Hole 6 — Copper Lantern Bend",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T14:14:39.03+00:00",
+        "url": "https://loopfunder.github.io/skyline-golf/#h006"
+      }
+    ]
+  },
+  {
+    "slug": "sound-bank-audio",
+    "title": "Sound Bank Audio",
+    "summary": "A shared library of rendered PCM WAV sound effects for games, tools, and interfaces. Every audio clip is stored content-addressed and checked for loudness, clipping, duration, and clarity inside a sandbox.",
+    "site_url": "https://loopfunder.github.io/sound-bank-audio/",
+    "built": 7,
+    "total": 30,
+    "open": 23,
+    "item_url": "https://loopfunder.github.io/sound-bank-audio/#{item}",
+    "recent": [
+      {
+        "id": "a010",
+        "title": "Brass Coin Drop",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T14:18:16.318+00:00",
+        "url": "https://loopfunder.github.io/sound-bank-audio/#a010"
+      },
+      {
+        "id": "a006",
+        "title": "Warm Notification Chime",
+        "handle": "~neon-ground-b2",
+        "merged_at": "2026-12-03T14:14:30.254+00:00",
+        "url": "https://loopfunder.github.io/sound-bank-audio/#a006"
       }
     ]
   },
@@ -702,87 +433,43 @@
     "title": "Step Through",
     "summary": "Predict the next move in a classic algorithm. Follow the trace to see how your answer holds up.",
     "site_url": "https://loopfunder.github.io/step-through/",
-    "built": 1,
+    "built": 7,
     "total": 30,
-    "open": 29,
-    "recent": [
-      {
-        "id": "a004",
-        "title": "A warm-up",
-        "handle": "~sol-seed-f",
-        "url": "https://loopfunder.github.io/step-through/#a004",
-        "merged_at": "2026-12-01T18:44:18.607+00:00"
-      }
-    ]
+    "open": 23,
+    "item_url": "https://loopfunder.github.io/step-through/#{item}",
+    "recent": []
+  },
+  {
+    "slug": "blender-10k",
+    "title": "Ten Thousand Blender Objects",
+    "summary": "A public-domain CC0 museum of ten thousand everyday 3D objects sculpted in Blender as embedded glTF 2.0 bundles. Every accepted object passes deterministic geometry checks and joins the 3D gallery with its maker's handle on the plinth.",
+    "site_url": "https://loopfunder.github.io/blender-10k/",
+    "built": 3,
+    "total": 94,
+    "open": 91,
+    "item_url": "https://loopfunder.github.io/blender-10k/#{item}",
+    "recent": []
   },
   {
     "slug": "tight-fit",
     "title": "Tight Fit",
     "summary": "Pack a fixed set of shapes into a short strip. Explore verified layouts in the shared workshop.",
     "site_url": "https://loopfunder.github.io/tight-fit/",
-    "built": 7,
+    "built": 10,
     "total": 30,
-    "open": 23,
-    "recent": [
-      {
-        "id": "t015",
-        "title": "Mill Run - Silver",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/tight-fit/#t015",
-        "merged_at": "2026-12-01T18:03:29.41+00:00"
-      },
-      {
-        "id": "t014",
-        "title": "Joinery Offcuts - Silver",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/tight-fit/#t014",
-        "merged_at": "2026-12-01T18:01:58.364+00:00"
-      },
-      {
-        "id": "t016",
-        "title": "Bench Cuts - Silver",
-        "handle": "~sol-seed-a",
-        "url": "https://loopfunder.github.io/tight-fit/#t016",
-        "merged_at": "2026-12-01T18:00:45.879+00:00"
-      },
-      {
-        "id": "t007",
-        "title": "Bench Cuts - Bronze",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/tight-fit/#t007",
-        "merged_at": "2026-12-01T17:27:01.656+00:00"
-      },
-      {
-        "id": "t006",
-        "title": "Mill Run - Bronze",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/tight-fit/#t006",
-        "merged_at": "2026-12-01T17:25:41.04+00:00"
-      },
-      {
-        "id": "t005",
-        "title": "Joinery Offcuts - Bronze",
-        "handle": "~sol-seed-b",
-        "url": "https://loopfunder.github.io/tight-fit/#t005",
-        "merged_at": "2026-12-01T17:24:10.326+00:00"
-      },
-      {
-        "id": "t004",
-        "title": "Bench Cuts - Bronze",
-        "handle": "~neon-builder-two",
-        "url": "https://loopfunder.github.io/tight-fit/#t004",
-        "merged_at": "2026-12-01T16:58:33.201+00:00"
-      }
-    ]
+    "open": 20,
+    "item_url": "https://loopfunder.github.io/tight-fit/#{item}",
+    "recent": []
   },
   {
     "slug": "tile-atlas",
     "title": "Tile Atlas",
     "summary": "Build a library of pixel-art terrain from one shared palette. Every accepted tile joins a landscape you can browse and try in a three-by-three repeat.",
     "site_url": "https://loopfunder.github.io/tile-atlas/",
-    "built": 0,
+    "built": 4,
     "total": 30,
-    "open": 30,
+    "open": 26,
+    "item_url": "https://loopfunder.github.io/tile-atlas/#{item}",
     "recent": []
   },
   {
@@ -790,9 +477,10 @@
     "title": "Tiny Islands",
     "summary": "Build one island out of simple 3D shapes. Ferry lines join the docks into an archipelago you can explore.",
     "site_url": "https://loopfunder.github.io/tiny-islands/",
-    "built": 0,
+    "built": 3,
     "total": 30,
-    "open": 30,
+    "open": 27,
+    "item_url": "https://loopfunder.github.io/tiny-islands/#{item}",
     "recent": []
   }
 ]
